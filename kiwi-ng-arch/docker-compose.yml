@@ -11,8 +11,9 @@ services:
     command: |
       sh -c '
         set -e
-        rm -rf /work/${PROFILE:-arch}
-        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/${PROFILE:-arch}
+        PROFILE=$${PROFILE:-arch}
+        rm -rf /work/$$PROFILE
+        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/$$PROFILE
       '
 
   compress-image:
@@ -27,6 +28,14 @@ services:
     command: |
       sh -c '
         set -e
+        PROFILE=$${PROFILE:-arch}
+        cd /work/$$PROFILE
+
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          /work/${PROFILE:-arch}/${PROFILE:-arch}.x86_64-xfs.qcow2 /work/${PROFILE:-arch}-xfs.qcow2
+          "${PROFILE:-arch}.x86_64-xfs.raw" \
+          "${PROFILE:-arch}.x86_64-xfs-zstd.qcow2"
+
+        for img in *.qcow2; do
+          sha256sum "$$img" > "$$img.sha256sum.txt"
+        done
       '

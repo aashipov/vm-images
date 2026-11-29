@@ -11,8 +11,9 @@ services:
     command: |
       sh -c '
         set -e
-        rm -rf /work/${PROFILE:-bookworm}
-        kiwi-ng --profile=${PROFILE:-bookworm} --type=oem system build --description=/work/src --target-dir=/work/${PROFILE:-bookworm}
+        PROFILE=$${PROFILE:-bookworm}
+        rm -rf /work/$$PROFILE
+        kiwi-ng --profile=$$PROFILE --type=oem system build --description=/work/src --target-dir=/work/$$PROFILE
       '
 
   compress-image:
@@ -27,6 +28,14 @@ services:
     command: |
       sh -c '
         set -e
+        PROFILE=$${PROFILE:-bookworm}
+        cd /work/$$PROFILE
+
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          /work/${PROFILE:-bookworm}/debian.x86_64-${PROFILE:-bookworm}-xfs.qcow2 /work/debian-${PROFILE:-bookworm}-xfs.qcow2
+          "debian.x86_64-$$PROFILE-xfs.raw" \
+          "debian.x86_64-$$PROFILE-xfs-zstd.qcow2"
+
+        for img in *.qcow2; do
+          sha256sum "$$img" > "$$img.sha256sum.txt"
+        done
       '
