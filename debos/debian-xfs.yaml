@@ -11,6 +11,9 @@ actions:
       - main
     variant: minbase
     #mirror: https://mirror.yandex.ru/debian
+    #mirror: https://mirror.selectel.ru/debian/
+    #mirror: http://mirror.truenetwork.ru/debian/
+    #mirror: http://ftp.ru.debian.org/debian/
 
   - action: apt
     packages:

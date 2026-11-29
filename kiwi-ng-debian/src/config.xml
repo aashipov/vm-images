@@ -118,10 +118,6 @@
         <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
 
-    <!-- Repositories mapped by suite profiles
-    https://deb.debian.org/debian
-    https://mirror.yandex.ru/debian
-    -->
     <repository
         type="apt-deb"
         distribution="bookworm"
