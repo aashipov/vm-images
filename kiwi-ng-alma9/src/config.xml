@@ -3,11 +3,14 @@
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
-        <specification>AlmaLinux 9 XFS</specification>
+        <specification>AlmaLinux 9 Cloud-init Image on XFS</specification>
     </description>
 
+    <!-- ============================================================ -->
+    <!--  Preferences                                                 -->
+    <!-- ============================================================ -->
     <preferences>
-            <type
+        <type
             image="oem"
             filesystem="xfs"
             firmware="efi"
@@ -17,22 +20,25 @@
             initrd_system="dracut"
             kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
         >
-                <bootloader
+            <bootloader
                 name="grub2"
                 input_console="console serial"
                 output_console="console serial"
                 serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
             />
-                <size unit="G">2</size>
-                <oemconfig>
-                    <oem-resize>false</oem-resize>
-                </oemconfig>
-            </type>
-            <version>xfs</version>
-            <packagemanager>dnf</packagemanager>
-            <rpm-check-signatures>false</rpm-check-signatures>
-        </preferences>
+            <size unit="G">2</size>
+            <oemconfig>
+                <oem-resize>false</oem-resize>
+            </oemconfig>
+        </type>
+        <version>xfs</version>
+        <packagemanager>dnf</packagemanager>
+        <rpm-check-signatures>false</rpm-check-signatures>
+    </preferences>
 
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
     <repository alias="baseos" type="rpm-md" use_for_bootstrap="true">
         <source
             path="https://repo.almalinux.org/almalinux/9/BaseOS/$basearch/os/"
@@ -44,9 +50,11 @@
         />
     </repository>
 
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
     <packages type="image">
         <package name="kernel" />
-        <package name="xfsprogs" />
         <package name="grub2-pc" />
         <package name="grub2-pc-modules" />
         <package name="grub2-efi-x64" />
@@ -56,22 +64,77 @@
         <package name="efibootmgr" />
         <package name="dracut" />
         <package name="dracut-config-generic" />
-        <package name="cloud-init" />
-        <package name="cloud-utils-growpart" />
+        <package name="xfsprogs" />
+        <package name="parted" />
         <package name="gdisk" />
-        <package name="openssh-server" />
-        <package name="openssh-clients" />
-        <package name="sudo" />
-        <package name="curl" />
-        <package name="ca-certificates" />
-        <package name="zstd" />
-        <package name="NetworkManager" />
-        <package name="qemu-guest-agent" />
-        <package name="chrony" />
-        <package name="nano" />
-        <package name="almalinux-release" />
     </packages>
 
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="almalinux-release" />
+        <package name="systemd-udev" />
+        <package name="dbus" />
+        <package name="chrony" />
+        <package name="sudo" />
+        <package name="tzdata" />
+        <package name="glibc-langpack-en" />
+        <package name="cloud-init" />
+        <package name="cloud-utils-growpart" />
+        <package name="qemu-guest-agent" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh-server" />
+        <package name="openssh-clients" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="NetworkManager" />
+        <package name="iproute" />
+        <package name="iputils" />
+        <package name="bind-utils" />
+        <package name="traceroute" />
+        <package name="nmap-ncat" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Standard System Utilities                                   -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="file" />
+        <package name="gettext" />
+        <package name="groff-base" />
+        <package name="less" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="man-pages" />
+        <package name="nano" />
+        <package name="ncurses" />
+        <package name="pciutils" />
+        <package name="perl-interpreter" />
+        <package name="python3" />
+        <package name="vim-enhanced" />
+        <package name="words" />
+        <package name="xz" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
     <packages type="bootstrap">
         <package name="filesystem" />
         <package name="almalinux-release" />
@@ -80,7 +143,17 @@
         <package name="ca-certificates" />
     </packages>
 
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
     <users>
-        <user home="/root" name="root" password="root" pwdformat="plain" />
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
     </users>
+
 </image>

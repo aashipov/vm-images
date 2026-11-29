@@ -26,7 +26,15 @@ services:
       - .:/work
     command: |
       sh -c '
-        set -e
+        set -ex
+        cd /work/${PROFILE:-bookworm}
+
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          /work/${PROFILE:-bookworm}/debian.x86_64-${PROFILE:-bookworm}-xfs.qcow2 /work/debian-${PROFILE:-bookworm}-xfs.qcow2
+          "debian.x86_64-${PROFILE:-bookworm}-xfs.raw" \
+          "debian.x86_64-${PROFILE:-bookworm}-xfs-zstd.qcow2"
+
+        for img in *.qcow2
+        do
+          sha256sum "$$img" > "$$img.sha256sum.txt"
+        done
       '
