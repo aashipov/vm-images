@@ -26,7 +26,15 @@ services:
       - .:/work
     command: |
       sh -c '
-        set -e
+        set -ex
+        cd /work/${PROFILE:-alma9}
+
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          /work/${PROFILE:-alma9}/${PROFILE:-alma9}.x86_64-xfs.qcow2 /work/${PROFILE:-alma9}-xfs.qcow2
+          "${PROFILE:-alma9}.x86_64-xfs.raw" \
+          "${PROFILE:-alma9}.x86_64-xfs-zstd.qcow2"
+
+        for img in *.qcow2
+        do
+          sha256sum "$$img" > "$$img.sha256sum.txt"
+        done
       '

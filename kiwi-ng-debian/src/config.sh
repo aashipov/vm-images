@@ -1,5 +1,19 @@
-#!/bin/bash
-set -euxo pipefail
+#!/bin/sh
+set -ex
+
+# ------------------------------------------------------------
+#  With kiwi-ng no `function` is possible in script
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+#  Common config
+# ------------------------------------------------------------
+# Locale
+sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+# Generate the locale
+locale-gen
+# Set the default system locale
+update-locale LANG=en_US.UTF-8
 
 # Enable core system services
 systemctl enable ssh
@@ -33,10 +47,6 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
         ;;
 esac
-
-# Set kernel command line for serial + VGA console (read automatically by KIWI NG 10+)
-mkdir -p /etc/kernel
-echo "console=tty0 console=ttyS0,115200n8" > /etc/kernel/cmdline
 
 # Clean instance-specific state so cloud-init initializes fresh on first boot
 truncate -s 0 /etc/machine-id

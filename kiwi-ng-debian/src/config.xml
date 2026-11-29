@@ -4,10 +4,12 @@
         <author>Admin</author>
         <contact>admin@example.com</contact>
         <specification
-        >Debian Bookworm and Trixie Cloud-inir Images on XFS</specification>
+        >Debian Bookworm and Trixie Cloud-init Images on XFS</specification>
     </description>
 
-    <!-- Four Profiles: Suite x Kernel -->
+    <!-- ============================================================ -->
+    <!--  Profiles (Suite x Kernel)                                   -->
+    <!-- ============================================================ -->
     <profiles>
         <profile
             name="bookworm"
@@ -24,8 +26,10 @@
         />
     </profiles>
 
-    <!-- Preferences per Profile -->
-    <preferences profiles="bookworm">
+    <!-- ============================================================ -->
+    <!--  Shared & Profile-Specific Preferences                       -->
+    <!-- ============================================================ -->
+    <preferences>
         <type
             image="oem"
             filesystem="xfs"
@@ -34,6 +38,7 @@
             bootpartition="false"
             efipartsize="128"
             initrd_system="none"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
         >
             <bootloader
                 name="grub2"
@@ -41,83 +46,31 @@
                 output_console="console serial"
                 serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
             />
-
             <size unit="G">2</size>
         </type>
-        <version>bookworm-xfs</version>
         <packagemanager>apt</packagemanager>
         <rpm-check-signatures>false</rpm-check-signatures>
+    </preferences>
+
+    <preferences profiles="bookworm">
+        <version>bookworm-xfs</version>
     </preferences>
 
     <preferences profiles="bookworm-cloud">
-        <type
-            image="oem"
-            filesystem="xfs"
-            firmware="efi"
-            format="qcow2"
-            bootpartition="false"
-            efipartsize="128"
-            initrd_system="none"
-        >
-            <bootloader
-                name="grub2"
-                input_console="console serial"
-                output_console="console serial"
-                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
-            />
-            <size unit="G">2</size>
-        </type>
         <version>bookworm-cloud-xfs</version>
-        <packagemanager>apt</packagemanager>
-        <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
 
     <preferences profiles="trixie">
-        <type
-            image="oem"
-            filesystem="xfs"
-            firmware="efi"
-            format="qcow2"
-            bootpartition="false"
-            efipartsize="128"
-            initrd_system="none"
-        >
-            <bootloader
-                name="grub2"
-                input_console="console serial"
-                output_console="console serial"
-                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
-            />
-            <size unit="G">2</size>
-        </type>
         <version>trixie-xfs</version>
-        <packagemanager>apt</packagemanager>
-        <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
 
     <preferences profiles="trixie-cloud">
-        <type
-            image="oem"
-            filesystem="xfs"
-            firmware="efi"
-            format="qcow2"
-            bootpartition="false"
-            efipartsize="128"
-            initrd_system="none"
-        >
-            <bootloader
-                name="grub2"
-                input_console="console serial"
-                output_console="console serial"
-                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
-            />
-            <size unit="G">2</size>
-        </type>
         <version>trixie-cloud-xfs</version>
-        <packagemanager>apt</packagemanager>
-        <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
 
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
     <repository
         type="apt-deb"
         distribution="bookworm"
@@ -145,44 +98,123 @@
         </source>
     </repository>
 
-    <!-- Common Packages across all profiles -->
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
     <packages type="image">
-        <package name="login" />
-        <package name="systemd-sysv" />
-        <package name="xfsprogs" />
         <package name="grub-efi-amd64" />
         <package name="grub-pc-bin" />
-        <package name="cloud-init" />
-        <package name="cloud-guest-utils" />
-        <package name="openssh-server" />
-        <package name="sudo" />
-        <package name="curl" />
-        <package name="ca-certificates" />
-        <package name="zstd" />
-        <package name="network-manager" />
-        <package name="qemu-guest-agent" />
+        <package name="initramfs-tools" />
+        <package name="xfsprogs" />
+        <package name="parted" />
     </packages>
 
-    <!-- Regular Kernel Packages (Bookworm & Trixie) -->
     <packages type="image" profiles="bookworm,trixie">
         <package name="linux-image-amd64" />
         <package name="firmware-linux-free" />
     </packages>
 
-    <!-- Cloud Kernel Packages (Bookworm & Trixie) -->
     <packages type="image" profiles="bookworm-cloud,trixie-cloud">
         <package name="linux-image-cloud-amd64" />
     </packages>
 
-    <!-- Minimal Bootstrap Packages -->
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="systemd-sysv" />
+        <package name="systemd-timesyncd" />
+        <package name="dbus" />
+        <package name="libnss-systemd" />
+        <package name="libnss-myhostname" />
+        <package name="libpam-systemd" />
+        <package name="login" />
+        <package name="sudo" />
+        <package name="locales" />
+        <package name="tzdata" />
+        <package name="cloud-init" />
+        <package name="cloud-guest-utils" />
+        <package name="qemu-guest-agent" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh-server" />
+        <package name="openssh-sftp-server" />
+        <package name="openssh-client" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="network-manager" />
+        <package name="iproute2" />
+        <package name="iputils-ping" />
+        <package name="netbase" />
+        <package name="bind9-dnsutils" />
+        <package name="traceroute" />
+        <package name="netcat-openbsd" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Debian Standard System Utilities                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="apt-listchanges" />
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="debian-faq" />
+        <package name="doc-debian" />
+        <package name="file" />
+        <package name="gettext-base" />
+        <package name="groff-base" />
+        <package name="krb5-locales" />
+        <package name="less" />
+        <package name="liblockfile-bin" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="manpages" />
+        <package name="media-types" />
+        <package name="nano" />
+        <package name="ncurses-term" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python3" />
+        <package name="python3-reportbug" />
+        <package name="reportbug" />
+        <package name="ucf" />
+        <package name="vim" />
+        <package name="wamerican" />
+        <package name="xz-utils" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
     <packages type="bootstrap">
         <package name="apt" />
         <package name="ca-certificates" />
         <package name="debian-archive-keyring" />
     </packages>
 
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
     <users>
-        <user home="/root" name="root" password="root" pwdformat="plain" />
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
     </users>
 
 </image>

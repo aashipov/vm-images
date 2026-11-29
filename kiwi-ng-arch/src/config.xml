@@ -6,15 +6,20 @@
         <specification>Arch Linux Cloud-init Image on XFS</specification>
     </description>
 
+    <!-- ============================================================ -->
+    <!--  Preferences                                                 -->
+    <!-- ============================================================ -->
     <preferences>
         <type
             image="oem"
             filesystem="xfs"
             firmware="efi"
+            gpt_hybrid_mbr="true"
             format="qcow2"
             bootpartition="false"
             efipartsize="128"
             initrd_system="none"
+            kernelcmdline="console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
         >
             <bootloader
                 name="grub2"
@@ -23,12 +28,18 @@
                 serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
             />
             <size unit="G">2</size>
+            <oemconfig>
+                <oem-resize>false</oem-resize>
+            </oemconfig>
         </type>
         <version>xfs</version>
         <packagemanager>pacman</packagemanager>
         <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
 
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
     <repository alias="core" use_for_bootstrap="true">
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
@@ -36,31 +47,98 @@
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
 
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
     <packages type="image">
-        <package name="base" />
         <package name="linux" />
-        <package name="xfsprogs" />
         <package name="grub" />
         <package name="efibootmgr" />
-        <package name="cloud-init" />
-        <package name="cloud-guest-utils" />
-        <package name="openssh" />
-        <package name="sudo" />
-        <package name="curl" />
-        <package name="ca-certificates" />
-        <package name="zstd" />
-        <package name="networkmanager" />
-        <package name="qemu-guest-agent" />
         <package name="mkinitcpio" />
+        <package name="xfsprogs" />
+        <package name="parted" />
+        <package name="gptfdisk" />
     </packages>
 
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="base" />
+        <package name="chrony" />
+        <package name="sudo" />
+        <package name="cloud-init" />
+        <package name="cloud-guest-utils" />
+        <package name="qemu-guest-agent" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="networkmanager" />
+        <package name="iproute2" />
+        <package name="iputils" />
+        <package name="bind" />
+        <package name="traceroute" />
+        <package name="nmap" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Standard System Utilities                                   -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="file" />
+        <package name="gettext" />
+        <package name="groff" />
+        <package name="less" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="man-pages" />
+        <package name="nano" />
+        <package name="ncurses" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python" />
+        <package name="vim" />
+        <package name="words" />
+        <package name="xz" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
     <packages type="bootstrap">
         <package name="filesystem" />
         <package name="pacman" />
         <package name="archlinux-keyring" />
+        <package name="ca-certificates" />
     </packages>
 
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
     <users>
-        <user home="/root" name="root" password="root" pwdformat="plain" />
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
     </users>
+
 </image>
