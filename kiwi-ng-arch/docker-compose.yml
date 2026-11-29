@@ -26,7 +26,7 @@ services:
       - .:/work
     command: |
       sh -c '
-        set -e
+        set -es
         cd /work/${PROFILE:-arch}
 
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
