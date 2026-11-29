@@ -23,19 +23,19 @@ jobs:
         working-directory: kiwi-ng-arch
         run: docker compose up --build
 
-      - name: Debian
-        working-directory: kiwi-ng-debian
-        run: |
-          for profile in bookworm bookworm-cloud trixie trixie-cloud
-          do
-            echo "::group:: $profile begin"
-            PROFILE=$profile docker compose up --build
-            echo "::group:: $profile end"
-          done
-
-      - name: Alma9
-        working-directory: kiwi-ng-alma9
-        run: docker compose up --build
+#       - name: Debian
+#         working-directory: kiwi-ng-debian
+#         run: |
+#           for profile in bookworm bookworm-cloud trixie trixie-cloud
+#           do
+#             echo "::group:: $profile begin"
+#             PROFILE=$profile docker compose up --build
+#             echo "::group:: $profile end"
+#           done
+# 
+#       - name: Alma9
+#         working-directory: kiwi-ng-alma9
+#         run: docker compose up --build
 
       - name: Create Release and Upload Assets
         env:
