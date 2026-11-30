@@ -12,13 +12,14 @@
     <preferences>
         <type
             image="oem"
-            filesystem="xfs"
-            firmware="efi"
-            gpt_hybrid_mbr="true"
             format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
             efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
             initrd_system="dracut"
-            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0 loglevel=3 audit=0"
         >
             <bootloader
                 name="grub2"

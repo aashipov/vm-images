@@ -32,11 +32,12 @@
     <preferences>
         <type
             image="oem"
-            filesystem="xfs"
-            firmware="efi"
             format="qcow2"
-            bootpartition="false"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
             efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
             initrd_system="none"
             kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
         >

@@ -9,14 +9,6 @@ systemctl enable qemu-guest-agent
 # Enable cloud-init services
 systemctl enable cloud-init-local cloud-init cloud-config cloud-final
 
-# Force QEMU/KVM storage and XFS drivers into initramfs
-cat << 'EOF' > /etc/dracut.conf.d/99-kvm.conf
-add_drivers+=" virtio virtio_blk virtio_pci virtio_scsi virtio_net xfs "
-EOF
-
-# Set cloud-init datasources
-printf 'datasource_list: [ NoCloud, ConfigDrive, None ]\n' > /etc/cloud/cloud.cfg.d/99-datasource.cfg
-
 # Disable SELinux in configuration
 if [ -f /etc/selinux/config ]; then
     sed -i 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config
