@@ -24,4 +24,6 @@ Copy output, resize
 qemu-img resize bookworm.x86_64-pritunl-zstd.qcow2 32G
 ```
 
+[Server setup](https://docs.pritunl.com/kb/vpn/getting-started/configuration#initial-setup)
+
 [Client](https://docs.pritunl.com/kb/vpn/client/installation)
