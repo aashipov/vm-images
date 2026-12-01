@@ -36,11 +36,14 @@ services:
           "bookworm.x86_64-pritunl.raw" \
           "bookworm.x86_64-pritunl-zstd.qcow2"
 
-        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic,compat6 \
+        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic \
           bookworm.x86_64-pritunl.raw \
           bookworm.x86_64-pritunl.vmdk
 
-        for img in *.qcow2 *.vmdk
+        cp /work/template.ovf ./
+        tar --format=ustar -cvf bookworm.x86_64-pritunl.ova template.ovf bookworm.x86_64-pritunl.vmdk
+
+        for img in *.qcow2 *.vmdk *.ova
         do
           [ -e "$$img" ] || continue;
           sha256sum "$$img" > "$$img.sha256sum.txt";
