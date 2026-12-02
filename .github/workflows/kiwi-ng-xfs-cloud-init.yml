@@ -1,0 +1,48 @@
+name: kiwi-ng-xfs-cloud-init
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check if GH_TOKEN is set
+        run: |
+          if [ -z "${{ secrets.GH_TOKEN }}" ]
+          then
+            printf 'secrets.GH_TOKEN is not set\n' >&2
+            exit 1
+          fi
+
+      - name: Check out repository code
+        uses: actions/checkout@v5
+
+      - name: Bake
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch bookworm fedora34
+
+      - name: Arch
+        working-directory: kiwi-ng/arch/xfs/cloud-init
+        run: docker compose up
+
+      - name: Debian 12
+        working-directory: kiwi-ng/debian12/xfs/cloud-init
+        run: |
+          docker compose up
+          PROFILE=bookworm-cloud docker compose up
+
+      - name: Debian 13
+        working-directory: kiwi-ng/debian13/xfs/cloud-init
+        run: |
+          docker compose up
+          PROFILE=trixie-cloud docker compose up
+
+      - name: Alma9
+        working-directory: kiwi-ng/alma9/xfs/cloud-init
+        run: docker compose up
+
+      - name: Create Release and Upload Assets
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*.qcow2' -o -name '*.sha256sum.txt' \) -exec gh release create "xfs-cloud-init-$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +

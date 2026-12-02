@@ -36,7 +36,7 @@ PROFILE=bookworm-cloud docker compose up
 #### Debian 13 (Trixie)
 
 ```sh
-cd kiwi-ng/debian/trixie/xfs/cloud-init
+cd kiwi-ng/debian13/xfs/cloud-init
 docker compose up
 PROFILE=trixie-cloud docker compose up
 ```
