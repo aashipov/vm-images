@@ -12,6 +12,8 @@ kiwi-ng/debian13/xfs/cloud-init/out*
 
 kiwi-ng/redos8/xfs/cloud-init/out
 
+kiwi-ng/debian12/xfs/pritunl/out/
+
 debos/.env
 kiwi-ng-debian/bookworm*/
 kiwi-ng-debian/trixie*/

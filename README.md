@@ -16,7 +16,7 @@ docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch
 docker builder prune -fa
 ```
 
-### Disk image assembly
+### cloud-init images
 
 #### Arch
 
@@ -54,6 +54,14 @@ docker compose up
 cd kiwi-ng/redos8/xfs/cloud-init
 docker compose up
 ```
+
+### Pritunl server
+
+```sh
+cd kiwi-ng/debian12/xfs/pritunl
+docker compose up
+```
+
 
 ## Troubleshooting
 
