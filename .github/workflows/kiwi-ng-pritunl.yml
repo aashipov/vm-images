@@ -19,6 +19,9 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v5
 
+      - name: Bake
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml bookworm
+
       - name: Pritunl
         working-directory: kiwi-ng/debian12/xfs/pritunl
         run: docker compose up --build
