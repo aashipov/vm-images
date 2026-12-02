@@ -1,4 +1,10 @@
-# VM images
+# VM disk images
+
+## Requirements
+
+Linux host: `docker` with `buildx` and `compose` (or per-distro VMs)
+
+Windows/Mac: rather per-distro VMs than `Windows Subsystem for Linux` or `Colima`
 
 ## kiwi-ng
 
