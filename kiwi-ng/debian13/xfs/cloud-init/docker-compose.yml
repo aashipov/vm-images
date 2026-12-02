@@ -1,0 +1,36 @@
+services:
+  build:
+    image: aashipov/vm-images:kiwi-ng-bookworm
+    privileged: true
+    volumes:
+      - /dev:/dev
+      - .:/work
+      - ./../../../../kiwi-ng-cache:/var/cache/kiwi
+    command: |
+      sh -c '
+        set -e
+        rm -rf /work/out-${PROFILE:-trixie}
+        kiwi-ng --profile=${PROFILE:-trixie} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-trixie}
+      '
+
+  compress-image:
+    image: aashipov/vm-images:kiwi-ng-bookworm
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    volumes:
+      - .:/work
+    command: |
+      sh -c '
+        set -ex
+        cd /work/out-${PROFILE:-trixie}
+
+        qemu-img convert -O qcow2 -c -o compression_type=zstd \
+          "debian.x86_64-${PROFILE:-trixie}-xfs-cloud-init.raw" \
+          "debian.x86_64-${PROFILE:-trixie}-xfs-cloud-init-zstd.qcow2"
+
+        for img in *.qcow2
+        do
+          sha256sum "$$img" > "$$img.sha256sum.txt"
+        done
+      '

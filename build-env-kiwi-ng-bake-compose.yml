@@ -1,0 +1,29 @@
+# docker buildx bake -f build-env-kiwi-ng-bake-compose.yml
+# docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch
+
+services:
+  arch:
+    image: aashipov/vm-images:kiwi-ng-arch
+    build:
+      context: build-env/kiwi-ng/arch
+      dockerfile: Dockerfile
+      additional_contexts:
+        mirrors: build-env/kiwi-ng/arch/
+
+  bookworm:
+    image: aashipov/vm-images:kiwi-ng-bookworm
+    build:
+      context: build-env/kiwi-ng/debian
+      dockerfile: bookworm.Dockerfile
+
+  fedora34:
+    image: aashipov/vm-images:kiwi-ng-fedora34
+    build:
+      context: build-env/kiwi-ng/fedora
+      dockerfile: fedora34.Dockerfile
+
+  redos8:
+    image: aashipov/vm-images:kiwi-ng-redos8
+    build:
+      context: build-env/kiwi-ng/redos
+      dockerfile: redos8.Dockerfile

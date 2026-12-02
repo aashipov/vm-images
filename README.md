@@ -1,5 +1,60 @@
 # VM images
 
+## kiwi-ng
+
+### Builder: docker images with bake
+
+```sh
+# bake all images
+docker buildx bake -f build-env-kiwi-ng-bake-compose.yml
+# or a selected one
+docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch
+```
+
+```sh
+# clean up
+docker builder prune -fa
+```
+
+### Disk image assembly
+
+#### Arch
+
+```sh
+cd kiwi-ng/arch/xfs/cloud-init
+docker compose up
+```
+
+#### Debian 12 (Bookworm)
+
+```sh
+cd kiwi-ng/debian12/xfs/cloud-init
+docker compose up
+PROFILE=bookworm-cloud docker compose up
+```
+
+#### Debian 13 (Trixie)
+
+```sh
+cd kiwi-ng/debian/trixie/xfs/cloud-init
+docker compose up
+PROFILE=trixie-cloud docker compose up
+```
+
+#### Alma 9
+
+```sh
+cd kiwi-ng/alma9/xfs/cloud-init
+docker compose up
+```
+
+#### RedOS 8
+
+```sh
+cd kiwi-ng/redos8/xfs/cloud-init
+docker compose up
+```
+
 ## Troubleshooting
 
 ### `kiwi-ng`-built VM won't start (`virt-manager` or `virsh`): `qemu-system-x86_64: -accel kvm: Could not access KVM kernel module: No such file or directory`

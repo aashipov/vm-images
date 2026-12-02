@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<image schemaversion="7.4" name="debian">
+    <description type="system">
+        <author>Admin</author>
+        <contact>admin@example.com</contact>
+        <specification>Debian Trixie Cloud-init Images on XFS</specification>
+    </description>
+
+    <!-- ============================================================ -->
+    <!--  Profiles (Suite x Kernel)                                   -->
+    <!-- ============================================================ -->
+    <profiles>
+        <profile
+            name="trixie"
+            description="Debian Trixie (Regular Kernel)"
+        />
+        <profile
+            name="trixie-cloud"
+            description="Debian Trixie (Cloud Kernel)"
+        />
+    </profiles>
+
+    <!-- ============================================================ -->
+    <!--  Shared & Profile-Specific Preferences                       -->
+    <!-- ============================================================ -->
+    <preferences>
+        <type
+            image="oem"
+            format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
+            efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
+            initrd_system="none"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
+        >
+            <bootloader
+                name="grub2"
+                input_console="console serial"
+                output_console="console serial"
+                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+            />
+            <size unit="G">2</size>
+        </type>
+        <packagemanager>apt</packagemanager>
+        <rpm-check-signatures>false</rpm-check-signatures>
+    </preferences>
+
+    <preferences profiles="trixie">
+        <version>trixie-xfs-cloud-init</version>
+    </preferences>
+
+    <preferences profiles="trixie-cloud">
+        <version>trixie-cloud-xfs-cloud-init</version>
+    </preferences>
+
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
+    <repository
+        type="apt-deb"
+        distribution="trixie"
+        components="main"
+        use_for_bootstrap="true"
+        profiles="trixie,trixie-cloud"
+    >
+        <source path="https://deb.debian.org/debian">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
+
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="grub-efi-amd64" />
+        <package name="grub-pc-bin" />
+        <package name="initramfs-tools" />
+        <package name="xfsprogs" />
+        <package name="parted" />
+    </packages>
+
+    <packages type="image" profiles="trixie">
+        <package name="linux-image-amd64" />
+        <package name="firmware-linux-free" />
+    </packages>
+
+    <packages type="image" profiles="trixie-cloud">
+        <package name="linux-image-cloud-amd64" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="systemd-sysv" />
+        <package name="systemd-timesyncd" />
+        <package name="dbus" />
+        <package name="libnss-systemd" />
+        <package name="libnss-myhostname" />
+        <package name="libpam-systemd" />
+        <package name="login" />
+        <package name="sudo" />
+        <package name="locales" />
+        <package name="tzdata" />
+        <package name="cloud-init" />
+        <package name="cloud-guest-utils" />
+        <package name="qemu-guest-agent" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh-server" />
+        <package name="openssh-sftp-server" />
+        <package name="openssh-client" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="network-manager" />
+        <package name="iproute2" />
+        <package name="iputils-ping" />
+        <package name="netbase" />
+        <package name="bind9-dnsutils" />
+        <package name="traceroute" />
+        <package name="netcat-openbsd" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Debian Standard System Utilities                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="apt-listchanges" />
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="debian-faq" />
+        <package name="doc-debian" />
+        <package name="file" />
+        <package name="gettext-base" />
+        <package name="groff-base" />
+        <package name="krb5-locales" />
+        <package name="less" />
+        <package name="liblockfile-bin" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="manpages" />
+        <package name="media-types" />
+        <package name="nano" />
+        <package name="ncurses-term" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python3" />
+        <package name="python3-reportbug" />
+        <package name="reportbug" />
+        <package name="ucf" />
+        <package name="vim" />
+        <package name="wamerican" />
+        <package name="xz-utils" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
+    <packages type="bootstrap">
+        <package name="apt" />
+        <package name="ca-certificates" />
+        <package name="debian-archive-keyring" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
+    <users>
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
+    </users>
+
+</image>
