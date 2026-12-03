@@ -52,6 +52,20 @@
             />
         </source>
     </repository>
+    <!-- libssl1.1 for mongodb 4.4-->
+    <repository
+        type="apt-deb"
+        alias="bullseye-security"
+        distribution="bullseye-security"
+        components="main"
+        priority="100"
+    >
+            <source path="https://archive.debian.org/debian-security">
+                <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+            </source>
+        </repository>
     <repository
         type="apt-deb"
         alias="pritunl"
@@ -65,13 +79,15 @@
     <repository
         type="apt-deb"
         alias="mongodb-org"
-        distribution="bookworm/mongodb-org/8.0"
+        distribution="buster/mongodb-org/4.4"
         components="main"
     >
-        <source path="https://repo.mongodb.org/apt/debian">
-            <signing key="file:///usr/share/keyrings/mongodb-server-8.0.gpg" />
-        </source>
-    </repository>
+           <source path="https://repo.mongodb.org/apt/debian">
+               <signing
+                key="file:///usr/share/keyrings/mongodb-server-4.4.gpg"
+            />
+           </source>
+       </repository>
     <repository
         type="apt-deb"
         alias="openvpn"
@@ -185,6 +201,7 @@
         <package name="mongodb-org" />
         <package name="wireguard" />
         <package name="wireguard-tools" />
+        <package name="libssl1.1" />
     </packages>
 
     <!-- ============================================================ -->
