@@ -18,7 +18,6 @@ update-locale LANG=en_US.UTF-8
 sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
 # Enable core system services
 systemctl enable ssh
-systemctl enable qemu-guest-agent
 
 # Pritunl
 systemctl enable pritunl mongod

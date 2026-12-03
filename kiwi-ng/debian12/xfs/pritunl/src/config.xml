@@ -52,17 +52,32 @@
             />
         </source>
     </repository>
-    <repository type="apt-deb" alias="pritunl" distribution="bookworm" components="main">
+    <repository
+        type="apt-deb"
+        alias="pritunl"
+        distribution="bookworm"
+        components="main"
+    >
         <source path="https://repo.pritunl.com/stable/apt">
             <signing key="file:///usr/share/keyrings/pritunl.gpg" />
         </source>
     </repository>
-    <repository type="apt-deb" alias="mongodb-org" distribution="bookworm/mongodb-org/8.0" components="main">
+    <repository
+        type="apt-deb"
+        alias="mongodb-org"
+        distribution="bookworm/mongodb-org/8.0"
+        components="main"
+    >
         <source path="https://repo.mongodb.org/apt/debian">
             <signing key="file:///usr/share/keyrings/mongodb-server-8.0.gpg" />
         </source>
     </repository>
-    <repository type="apt-deb"  alias="openvpn" distribution="bookworm" components="main">
+    <repository
+        type="apt-deb"
+        alias="openvpn"
+        distribution="bookworm"
+        components="main"
+    >
         <source path="https://build.openvpn.net/debian/openvpn/stable">
             <signing key="file:///usr/share/keyrings/openvpn-repo.gpg" />
         </source>
@@ -96,6 +111,7 @@
         <package name="locales" />
         <package name="tzdata" />
         <package name="qemu-guest-agent" />
+        <package name="open-vm-tools" />
         <package name="parted" />
     </packages>
 
