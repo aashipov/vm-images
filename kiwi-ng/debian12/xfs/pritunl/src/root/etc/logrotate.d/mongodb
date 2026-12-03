@@ -1,0 +1,14 @@
+/var/log/mongodb/*.log {
+    daily
+    size 50M
+    rotate 5
+    missingok
+    compress
+    delaycompress
+    notifempty
+    create 0640 mongodb mongodb
+    sharedscripts
+    postrotate
+        /bin/kill -SIGUSR1 $(pidof mongod) >/dev/null 2>&1 || true
+    endscript
+}

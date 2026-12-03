@@ -20,14 +20,9 @@ sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
 systemctl enable ssh
 
 # Pritunl
+sed -i '/^systemLog:/a \  logRotate: reopen' /etc/mongod.conf
+sed -i '/^storage:/a \  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1' /etc/mongod.conf
 systemctl enable pritunl mongod
-
-cat << 'EOF' >> /etc/security/limits.conf
-* hard nofile 64000
-* soft nofile 64000
-root hard nofile 64000
-root soft nofile 64000
-EOF
 
 # ------------------------------------------------------------
 #  Clean up
