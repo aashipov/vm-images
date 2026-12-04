@@ -1,5 +1,23 @@
 {
   "file_types": {
     "XML": ["*.ovf"],
+    "Helm": ["**/debos/src/*.yaml", "**/debos/src/*.yml"],
+    "YAML": [
+      "docker-compose*.yml",
+      "docker-compose*.yaml",
+      "compose*.yml",
+      "compose*.yaml",
+    ],
+  },
+  "lsp": {
+    "helm": {
+      "settings": {
+        "helm-ls": {
+          "yamlls": {
+            "enabled": false,
+          },
+        },
+      },
+    },
   },
 }
