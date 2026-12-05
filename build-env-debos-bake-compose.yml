@@ -1,0 +1,6 @@
+services:
+  trixie:
+    image: aashipov/vm-images:debos-trixie
+    build:
+      context: build-env/debos/debian
+      dockerfile: trixie.Dockerfile

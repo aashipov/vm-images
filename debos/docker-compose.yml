@@ -2,9 +2,7 @@ name: debos
 
 services:
   builder:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: aashipov/vm-images:debos-trixie
     container_name: debos-builder
     devices:
       - /dev/kvm:/dev/kvm

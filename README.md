@@ -1,10 +1,45 @@
 # VM disk images
 
+RedHat, Inc advise [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) (which is faster and can only grow, `ext4` can also shrink).
+
 ## Requirements
 
 Linux host: `docker` with `buildx` and `compose` (or per-distro VMs)
 
 Windows/Mac: rather per-distro VMs than `Windows Subsystem for Linux` or `Colima`
+
+## debos
+
+[debos](https://github.com/go-debos/debos) appears less convoluted than [Debian Cloud images](https://salsa.debian.org/cloud-team/debian-cloud-images)
+
+Limitations: debian and descendants only, no package cache (online repos or a local HTTP mirror, e.g. from DVD ISO)
+
+### Builder: docker images with bake
+
+```sh
+# bake all images
+docker buildx bake -f build-env-debos-bake-compose.yml
+```
+
+```sh
+# clean up
+docker builder prune -fa
+```
+
+### Environment
+
+```sh
+cp debos/.env.template debos/.env
+```
+
+Adjust `.env` to your liking
+
+### cloud-init images
+
+```sh
+cd debos
+docker compose run --rm builder
+```
 
 ## kiwi-ng
 

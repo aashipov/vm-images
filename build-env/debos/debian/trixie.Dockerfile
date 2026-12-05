@@ -21,5 +21,3 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zstd \
     && depmod -a "$(ls /lib/modules)" \
     && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /recipes
