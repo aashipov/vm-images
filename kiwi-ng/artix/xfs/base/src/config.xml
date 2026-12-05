@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<image schemaversion="7.4" name="artix">
+    <description type="system">
+        <author>Admin</author>
+        <contact>admin@example.com</contact>
+        <specification>Artix Linux Image on XFS</specification>
+    </description>
+
+    <!-- ============================================================ -->
+    <!--  Preferences                                                 -->
+    <!-- ============================================================ -->
+    <preferences>
+        <type
+            image="oem"
+            format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
+            efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
+            initrd_system="none"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
+        >
+            <bootloader
+                name="grub2"
+                input_console="console serial"
+                output_console="console serial"
+                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+            />
+            <size unit="G">2</size>
+            <oemconfig>
+                <oem-resize>false</oem-resize>
+            </oemconfig>
+        </type>
+        <version>xfs-post-cloud-init</version>
+        <packagemanager>pacman</packagemanager>
+        <rpm-check-signatures>false</rpm-check-signatures>
+    </preferences>
+
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
+    <repository alias="system" use_for_bootstrap="true">
+        <source
+            path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="world" use_for_bootstrap="true">
+        <source
+            path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="linux" />
+        <package name="grub" />
+        <package name="efibootmgr" />
+        <package name="mkinitcpio" />
+        <package name="xfsprogs" />
+        <package name="parted" />
+        <package name="gptfdisk" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="base" />
+        <package name="openrc" />
+        <package name="elogind-openrc" />
+        <package name="chrony" />
+        <package name="chrony-openrc" />
+        <package name="sudo" />
+        <package name="qemu-guest-agent" />
+        <package name="qemu-guest-agent-openrc" />
+        <!--package name="open-vm-tools" />
+        <package name="open-vm-tools-openrc" /-->
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh" />
+        <package name="openssh-openrc" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="networkmanager" />
+        <package name="networkmanager-openrc" />
+        <package name="iproute2" />
+        <package name="iputils" />
+        <package name="bind" />
+        <package name="traceroute" />
+        <package name="nmap" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Standard System Utilities                                   -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="file" />
+        <package name="gettext" />
+        <package name="groff" />
+        <package name="less" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="man-pages" />
+        <package name="nano" />
+        <package name="ncurses" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python" />
+        <package name="vim" />
+        <package name="words" />
+        <package name="xz" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
+    <packages type="bootstrap">
+        <package name="filesystem" />
+        <package name="libseccomp" />
+        <package name="pacman" />
+        <package name="artix-keyring" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
+    <users>
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
+        <user
+            home="/home/admin"
+            name="admin"
+            password="admin"
+            pwdformat="plain"
+            groups="admin,wheel"
+            shell="/bin/bash"
+        />
+    </users>
+
+</image>

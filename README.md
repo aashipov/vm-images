@@ -96,6 +96,13 @@ cd kiwi-ng/redos8/xfs/cloud-init
 docker compose up
 ```
 
+#### Artix
+
+```sh
+cd kiwi-ng/artix/xfs/base
+docker compose up
+```
+
 ### Pritunl server
 
 ```sh

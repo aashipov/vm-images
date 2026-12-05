@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch bookworm fedora34
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch bookworm fedora34 artix
 
       - name: Arch
         working-directory: kiwi-ng/arch/xfs/cloud-init
@@ -40,6 +40,10 @@ jobs:
 
       - name: Alma9
         working-directory: kiwi-ng/alma9/xfs/cloud-init
+        run: docker compose up
+
+      - name: Artix
+        working-directory: kiwi-ng/artix/xfs/base
         run: docker compose up
 
       - name: Create Release and Upload Assets
