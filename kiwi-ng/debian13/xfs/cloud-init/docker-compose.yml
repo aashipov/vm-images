@@ -5,7 +5,7 @@ services:
     volumes:
       - /dev:/dev
       - .:/work
-      - ./../../../../kiwi-ng-cache:/var/cache/kiwi
+      - ./../../../../kiwi-ng-cache/debian13:/var/cache/kiwi
     command: |
       sh -c '
         set -e
