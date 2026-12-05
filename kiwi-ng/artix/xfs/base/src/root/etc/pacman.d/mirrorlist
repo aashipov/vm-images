@@ -1,0 +1,4 @@
+Server = https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch
+Server = https://mirror.clarkson.edu/artix-linux/repos/$repo/os/$arch
+Server = https://mirror.netcologne.de/artix-linux/repos/$repo/os/$arch
+Server = https://mirrors.tuna.tsinghua.edu.cn/artixlinux/$repo/os/$arch

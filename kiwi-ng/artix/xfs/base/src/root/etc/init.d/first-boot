@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+description="First-boot initialization script"
+
+depend() {
+    need localmount
+    before sshd
+}
+
+start() {
+    ebegin "Running first-boot setup"
+    /usr/local/sbin/first-boot.sh
+    eend $?
+}

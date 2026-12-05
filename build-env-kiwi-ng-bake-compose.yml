@@ -1,6 +1,3 @@
-# docker buildx bake -f build-env-kiwi-ng-bake-compose.yml
-# docker buildx bake -f build-env-kiwi-ng-bake-compose.yml arch
-
 services:
   arch:
     image: aashipov/vm-images:kiwi-ng-arch
@@ -27,3 +24,11 @@ services:
     build:
       context: build-env/kiwi-ng/redos
       dockerfile: redos8.Dockerfile
+
+  artix:
+    image: aashipov/vm-images:kiwi-ng-artix
+    build:
+      context: build-env/kiwi-ng/artix
+      dockerfile: Dockerfile
+      additional_contexts:
+        mirrors: build-env/kiwi-ng/artix/
