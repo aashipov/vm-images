@@ -32,6 +32,6 @@ RUN dnf install -y \
     zstd \
     openssl \
     && python3 -m venv /opt/kiwi \
-    && /opt/kiwi/bin/pip install --no-cache-dir kiwi \
+    && /opt/kiwi/bin/pip install --no-cache-dir 'kiwi==11.1.31' \
     && ln -s /opt/kiwi/bin/kiwi-ng /usr/local/bin/kiwi-ng \
     && dnf clean all
