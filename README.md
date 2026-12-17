@@ -38,7 +38,7 @@ Adjust `.env` to your liking
 
 ```sh
 cd debos
-docker compose run --rm builder
+docker compose up
 ```
 
 ## kiwi-ng
