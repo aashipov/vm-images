@@ -37,6 +37,7 @@ Adjust `.env` to your liking
 ### cloud-init images
 
 ```sh
+sudo chown -R 101:101 apt-cacher-ng
 cd debos
 docker compose up
 ```

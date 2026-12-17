@@ -17,3 +17,4 @@ kiwi-ng/artix/xfs/base/out
 kiwi-ng/debian12/xfs/pritunl/out/
 
 debos/.env
+apt-cacher-ng/
