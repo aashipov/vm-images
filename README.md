@@ -40,6 +40,7 @@ Adjust `.env` to your liking
 
 ```sh
 cd debos
+rm *.qcow2 *.raw
 docker compose up --abort-on-container-exit
 ```
 

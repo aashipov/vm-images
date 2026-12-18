@@ -12,6 +12,8 @@ actions:
     variant: minbase
 
   - action: apt
+    update: true
+    upgrade: true
     packages:
       {{- if eq $kernel "-cloud" }}
       - linux-image-cloud-amd64
