@@ -30,6 +30,8 @@ docker builder prune -fa
 
 ```sh
 cp debos/.env.template debos/.env
+mkdir -p apt-cacher-ng
+sudo chown -R 101:101 apt-cacher-ng
 ```
 
 Adjust `.env` to your liking
@@ -37,9 +39,8 @@ Adjust `.env` to your liking
 ### cloud-init images
 
 ```sh
-sudo chown -R 101:101 apt-cacher-ng
 cd debos
-docker compose up
+docker compose up --abort-on-container-exit
 ```
 
 ## kiwi-ng

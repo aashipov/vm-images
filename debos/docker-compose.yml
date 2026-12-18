@@ -7,6 +7,7 @@ services:
     container_name: apt-cacher-ng
     volumes:
       - ../apt-cacher-ng/:/var/cache/apt-cacher-ng/
+      - ./zz_custom_mirrors.conf:/etc/apt-cacher-ng/zz_custom_mirrors.conf:ro
     restart: unless-stopped
 
   debos-builder:
