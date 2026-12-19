@@ -109,6 +109,7 @@
         <package name="cloud-init" />
         <package name="cloud-guest-utils" />
         <package name="qemu-guest-agent" />
+        <package name="open-vm-tools" />
     </packages>
 
     <!-- ============================================================ -->

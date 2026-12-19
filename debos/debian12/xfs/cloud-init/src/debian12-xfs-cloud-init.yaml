@@ -11,6 +11,18 @@ actions:
     variant: minbase
 
   - action: apt
+    packages:
+      - ca-certificates
+      - debian-archive-keyring
+
+  - action: run
+    chroot: true
+    command: rm -f /etc/apt/sources.list
+
+  - action: overlay
+    source: overlays/apt
+
+  - action: apt
     update: true
     upgrade: true
     packages:
@@ -32,6 +44,7 @@ actions:
       - zstd
       - network-manager
       - qemu-guest-agent
+      - open-vm-tools
 
   - action: image-partition
     imagename: {{ $image }}.raw
