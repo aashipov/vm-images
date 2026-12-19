@@ -1,7 +1,12 @@
 {
   "file_types": {
     "XML": ["*.ovf"],
-    "Helm": ["**/debos/debian12/xfs/cloud-init/src/*.yaml", "**/debos/debian12/xfs/cloud-init/src/*.yml"],
+    "Helm": [
+      "**/debos/debian12/xfs/cloud-init/src/*.yaml",
+      "**/debos/debian12/xfs/cloud-init/src/*.yml",
+      "**/debos/debian13/xfs/cloud-init/src/*.yaml",
+      "**/debos/debian13/xfs/cloud-init/src/*.yml",
+    ],
     "YAML": [
       "docker-compose*.yml",
       "docker-compose*.yaml",

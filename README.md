@@ -44,6 +44,13 @@ rm *.qcow2 *.raw
 docker compose up --abort-on-container-exit
 ```
 
+```sh
+cd debos/debian13/xfs/cloud-init/
+cp .env.template .env
+rm *.qcow2 *.raw
+docker compose up --abort-on-container-exit
+```
+
 ## kiwi-ng
 
 ### Builder: docker images with bake

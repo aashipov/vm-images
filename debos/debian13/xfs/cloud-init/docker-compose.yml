@@ -1,0 +1,32 @@
+name: debos
+
+services:
+  apt-cacher-ng:
+    image: sameersbn/apt-cacher-ng:latest
+    hostname: apt-cacher-ng
+    container_name: apt-cacher-ng
+    volumes:
+      - ../../../../apt-cacher-ng/:/var/cache/apt-cacher-ng/
+      - ./zz_custom.conf:/etc/apt-cacher-ng/zz_custom.conf:ro
+    restart: unless-stopped
+
+  debos-builder:
+    image: aashipov/vm-images:debos-trixie
+    container_name: debos-builder
+    depends_on:
+      - apt-cacher-ng
+    devices:
+      - /dev/kvm:/dev/kvm
+    security_opt:
+      - label=disable
+    user: "${HOST_USER_UID}:${HOST_USER_GID}"
+    group_add:
+      - "${HOST_KVM_GROUP_GID}"
+    network_mode: "service:apt-cacher-ng"
+    environment:
+      - http_proxy=http://10.0.2.2:3142
+      - HTTP_PROXY=http://10.0.2.2:3142
+    working_dir: /recipes
+    volumes:
+      - ./:/recipes
+    command: "${CMD}"
