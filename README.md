@@ -29,7 +29,6 @@ docker builder prune -fa
 ### Environment
 
 ```sh
-cp debos/.env.template debos/.env
 mkdir -p apt-cacher-ng
 sudo chown -R 101:101 apt-cacher-ng
 ```
@@ -39,7 +38,8 @@ Adjust `.env` to your liking
 ### cloud-init images
 
 ```sh
-cd debos
+cd debos/debian12/xfs/cloud-init/
+cp .env.template .env
 rm *.qcow2 *.raw
 docker compose up --abort-on-container-exit
 ```

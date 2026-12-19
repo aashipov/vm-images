@@ -6,7 +6,7 @@ services:
     hostname: apt-cacher-ng
     container_name: apt-cacher-ng
     volumes:
-      - ../apt-cacher-ng/:/var/cache/apt-cacher-ng/
+      - ../../../../apt-cacher-ng/:/var/cache/apt-cacher-ng/
       - ./zz_custom.conf:/etc/apt-cacher-ng/zz_custom.conf:ro
     restart: unless-stopped
 

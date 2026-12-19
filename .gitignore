@@ -16,5 +16,5 @@ kiwi-ng/artix/xfs/base/out
 
 kiwi-ng/debian12/xfs/pritunl/out/
 
-debos/.env
+debos/debian12/xfs/cloud-init/.env
 apt-cacher-ng/

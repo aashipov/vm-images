@@ -1,12 +1,11 @@
-{{- $suite := or .suite "bookworm" -}}
 {{- $kernel := or .kernel "" -}}
-{{- $image := or .image (printf "debian-%s%s-xfs" $suite $kernel) -}}
+{{- $image := or .image (printf "debian.x86_64-bookworm%s-xfs-cloud-init" $kernel) -}}
 
 architecture: amd64
 
 actions:
   - action: debootstrap
-    suite: {{ $suite }}
+    suite: bookworm
     components:
       - main
     variant: minbase
@@ -68,11 +67,7 @@ actions:
     command: |
       # Enable essential services
       systemctl enable ssh NetworkManager qemu-guest-agent
-      {{- if eq $suite "bookworm" }}
       systemctl enable cloud-init-local cloud-init cloud-config cloud-final
-      {{- else }}
-      systemctl enable cloud-init-main cloud-init-local cloud-init-network cloud-config cloud-final
-      {{- end }}
 
       # Configure serial console for cloud/hypervisor visibility
       sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="console=tty0 console=ttyS0,115200n8"/' /etc/default/grub
