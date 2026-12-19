@@ -32,6 +32,7 @@ actions:
       - linux-image-amd64
       - firmware-linux-free
       {{- end }}
+      - systemd-sysv
       - xfsprogs
       - grub-efi-amd64
       - grub-pc-bin
