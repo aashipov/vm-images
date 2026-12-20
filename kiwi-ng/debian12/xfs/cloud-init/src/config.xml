@@ -71,6 +71,32 @@
             />
         </source>
     </repository>
+    <repository
+        type="apt-deb"
+        distribution="bookworm-updates"
+        components="main"
+        use_for_bootstrap="true"
+        profiles="bookworm,bookworm-cloud"
+    >
+        <source path="https://deb.debian.org/debian">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
+    <repository
+        type="apt-deb"
+        distribution="bookworm-security"
+        components="main"
+        use_for_bootstrap="true"
+        profiles="bookworm,bookworm-cloud"
+    >
+        <source path="https://security.debian.org/debian-security">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
 
     <!-- ============================================================ -->
     <!--  Bootloader, Kernel & Storage                                -->

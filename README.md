@@ -73,51 +73,51 @@ docker builder prune -fa
 
 ```sh
 cd kiwi-ng/arch/xfs/cloud-init
-docker compose up
+docker compose up --remove-orphans
 ```
 
 #### Debian 12 (Bookworm)
 
 ```sh
 cd kiwi-ng/debian12/xfs/cloud-init
-docker compose up
-PROFILE=bookworm-cloud docker compose up
+docker compose up --remove-orphans
+PROFILE=bookworm-cloud docker compose up --remove-orphans
 ```
 
 #### Debian 13 (Trixie)
 
 ```sh
 cd kiwi-ng/debian13/xfs/cloud-init
-docker compose up
-PROFILE=trixie-cloud docker compose up
+docker compose up --remove-orphans
+PROFILE=trixie-cloud docker compose up --remove-orphans
 ```
 
 #### Alma 9
 
 ```sh
 cd kiwi-ng/alma9/xfs/cloud-init
-docker compose up
+docker compose up --remove-orphans
 ```
 
 #### RedOS 8
 
 ```sh
 cd kiwi-ng/redos8/xfs/cloud-init
-docker compose up
+docker compose up --remove-orphans
 ```
 
 #### Artix
 
 ```sh
 cd kiwi-ng/artix/xfs/base
-docker compose up
+docker compose up --remove-orphans
 ```
 
 ### Pritunl server
 
 ```sh
 cd kiwi-ng/debian12/xfs/pritunl
-docker compose up
+docker compose up --remove-orphans
 ```
 
 ## Troubleshooting

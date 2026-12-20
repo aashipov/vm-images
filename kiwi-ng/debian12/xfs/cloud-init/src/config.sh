@@ -19,16 +19,7 @@ update-locale LANG=en_US.UTF-8
 systemctl enable ssh
 systemctl enable NetworkManager
 systemctl enable qemu-guest-agent
-
-# Enable suite-specific cloud-init services using KIWI's active profile variable
-case "${kiwi_profiles}" in
-    bookworm*)
-        systemctl enable cloud-init-local cloud-init cloud-config cloud-final
-        ;;
-    trixie*)
-        systemctl enable cloud-init-main cloud-init-local cloud-init-network cloud-config cloud-final
-        ;;
-esac
+systemctl enable cloud-init-local cloud-init cloud-config cloud-final
 
 # Clean instance-specific state so cloud-init initializes fresh on first boot
 truncate -s 0 /etc/machine-id
