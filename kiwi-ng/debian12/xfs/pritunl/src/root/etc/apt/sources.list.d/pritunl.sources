@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://repo.pritunl.com/stable/apt
+Suites: bookworm
+Components: main
+Signed-By: /usr/share/keyrings/pritunl.gpg

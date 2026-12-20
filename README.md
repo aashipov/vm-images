@@ -1,10 +1,12 @@
 # VM disk images
 
+'Infrastructure as Code' doctrine is gaining popularity. A rare 'pre-fabricated' 'golden image' is flexible enough or fits a particular purpose. 
+
 RedHat, Inc advise [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) (which is faster and can only grow, `ext4` can also shrink).
 
 ## Requirements
 
-Linux host: `docker` with `buildx` and `compose` (or per-distro VMs)
+Linux host: `docker` with `buildx` and `compose`, `qemu-desktop`, `virt-manager` (or per-distro VMs)
 
 Windows/Mac: rather per-distro VMs than `Windows Subsystem for Linux` or `Colima`
 

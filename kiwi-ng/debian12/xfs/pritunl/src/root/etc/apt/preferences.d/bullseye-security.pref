@@ -1,0 +1,11 @@
+# Block all packages from bullseye-security by default
+Package: *
+Pin: release n=bullseye-security
+Pin-Priority: -10
+
+# Allow only libssl1.1 from bullseye-security
+# In runtime:
+# sudo apt update && apt-cache policy libssl1.1
+Package: libssl1.1
+Pin: release n=bullseye-security
+Pin-Priority: 500
