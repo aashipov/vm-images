@@ -37,7 +37,7 @@
 
     <!-- Debian 9 (64-bit) identifier supported natively in ESXi 7.0 -->
     <OperatingSystemSection ovf:id="96" vmw:osType="debian9_64Guest">
-      <Info>Debian GNU/Linux 10 (64-bit)</Info>
+      <Info>Debian GNU/Linux 9 (64-bit)</Info>
     </OperatingSystemSection>
 
     <VirtualHardwareSection>
