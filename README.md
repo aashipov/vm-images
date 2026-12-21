@@ -122,6 +122,14 @@ cd kiwi-ng/debian12/xfs/pritunl
 docker compose up --remove-orphans
 ```
 
+### Desktop
+
+```sh
+cd kiwi-ng/debian12/xfs/desktop
+sudo rm -rf ./out/
+docker compose up --remove-orphans
+```
+
 ## Troubleshooting
 
 ### `kiwi-ng`-built VM won't start (`virt-manager` or `virsh`): `qemu-system-x86_64: -accel kvm: Could not access KVM kernel module: No such file or directory`
