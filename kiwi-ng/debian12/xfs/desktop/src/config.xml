@@ -175,6 +175,8 @@
         <package name="suckless-tools" />
         <package name="gnome-themes-extra" />
         <package name="adwaita-icon-theme" />
+        <package name="freerdp2-x11" />
+        <package name="freerdp2-wayland" />
     </packages>
 
     <!-- ============================================================ -->
