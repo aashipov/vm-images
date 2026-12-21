@@ -19,3 +19,5 @@ kiwi-ng/debian12/xfs/pritunl/out/
 debos/debian12/xfs/cloud-init/.env
 debos/debian13/xfs/cloud-init/.env
 apt-cacher-ng/
+
+kiwi-ng/debian12/xfs/desktop/out/
