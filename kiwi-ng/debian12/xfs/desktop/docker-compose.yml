@@ -1,0 +1,44 @@
+services:
+  build:
+    image: aashipov/vm-images:kiwi-ng-bookworm
+    privileged: true
+    volumes:
+      - /dev:/dev
+      - .:/work
+      - ./../../../../kiwi-ng-cache/debian12:/var/cache/kiwi
+    command: |
+      sh -c '
+        set -e
+        rm -rf /work/out
+        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/out
+      '
+
+  compress-image:
+    image: aashipov/vm-images:kiwi-ng-bookworm
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    volumes:
+      - .:/work
+    command: |
+      sh -c '
+        set -ex
+        cd /work/out
+
+        qemu-img convert -O qcow2 -c -o compression_type=zstd \
+          "debian.x86_64-bookworm-xfs-desktop.raw" \
+          "debian.x86_64-bookworm-xfs-desktop-zstd.qcow2"
+
+        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic \
+          debian.x86_64-bookworm-xfs-desktop.raw \
+          debian.x86_64-bookworm-xfs-desktop.vmdk
+
+        cp /work/template.ovf ./
+        tar --format=ustar -cvf debian.x86_64-bookworm-xfs-desktop.ova template.ovf debian.x86_64-bookworm-xfs-desktop.vmdk
+
+        for img in *.qcow2 *.vmdk *.ova
+        do
+          [ -e "$$img" ] || continue;
+          sha256sum "$$img" > "$$img.sha256sum.txt";
+        done
+      '

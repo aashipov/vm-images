@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<image schemaversion="7.4" name="debian">
+    <description type="system">
+        <author>Admin</author>
+        <contact>admin@example.com</contact>
+        <specification>Debian Bookworm Desktop Image on XFS</specification>
+    </description>
+
+    <!-- ============================================================ -->
+    <!--  Shared & Profile-Specific Preferences                       -->
+    <!-- ============================================================ -->
+    <preferences>
+        <type
+            image="oem"
+            format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
+            efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
+            initrd_system="none"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
+        >
+            <bootloader
+                name="grub2"
+                input_console="console serial"
+                output_console="console serial"
+                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+            />
+            <size unit="G">3</size>
+        </type>
+        <packagemanager>apt</packagemanager>
+        <rpm-check-signatures>false</rpm-check-signatures>
+        <version>bookworm-xfs-desktop</version>
+    </preferences>
+
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
+    <repository
+        type="apt-deb"
+        distribution="bookworm"
+        components="main"
+        use_for_bootstrap="true"
+    >
+        <source path="https://deb.debian.org/debian">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
+    <repository
+        type="apt-deb"
+        distribution="bookworm-updates"
+        components="main"
+        use_for_bootstrap="true"
+    >
+        <source path="https://deb.debian.org/debian">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
+    <repository
+        type="apt-deb"
+        distribution="bookworm-security"
+        components="main"
+        use_for_bootstrap="true"
+    >
+        <source path="https://security.debian.org/debian-security">
+            <signing
+                key="file:///usr/share/keyrings/debian-archive-keyring.gpg"
+            />
+        </source>
+    </repository>
+
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="grub-efi-amd64" />
+        <package name="grub-pc-bin" />
+        <package name="initramfs-tools" />
+        <package name="xfsprogs" />
+        <package name="parted" />
+        <package name="linux-image-amd64" />
+        <package name="firmware-linux-free" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="systemd-sysv" />
+        <package name="systemd-timesyncd" />
+        <package name="dbus" />
+        <package name="libnss-systemd" />
+        <package name="libnss-myhostname" />
+        <package name="libpam-systemd" />
+        <package name="login" />
+        <package name="sudo" />
+        <package name="locales" />
+        <package name="tzdata" />
+        <package name="qemu-guest-agent" />
+        <package name="open-vm-tools" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh-server" />
+        <package name="openssh-sftp-server" />
+        <package name="openssh-client" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="network-manager" />
+        <package name="iproute2" />
+        <package name="iputils-ping" />
+        <package name="netbase" />
+        <package name="bind9-dnsutils" />
+        <package name="traceroute" />
+        <package name="netcat-openbsd" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Debian Standard System Utilities                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="apt-listchanges" />
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="debian-faq" />
+        <package name="doc-debian" />
+        <package name="file" />
+        <package name="gettext-base" />
+        <package name="groff-base" />
+        <package name="krb5-locales" />
+        <package name="less" />
+        <package name="liblockfile-bin" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="manpages" />
+        <package name="media-types" />
+        <package name="nano" />
+        <package name="ncurses-term" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python3" />
+        <package name="python3-reportbug" />
+        <package name="reportbug" />
+        <package name="ucf" />
+        <package name="vim" />
+        <package name="wamerican" />
+        <package name="xz-utils" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Environment, RDP & Wayland                          -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="xinit" />
+        <package name="xserver-xorg" />
+        <package name="openbox" />
+        <package name="weston" />
+        <package name="xrdp" />
+        <package name="xorgxrdp" />
+        <package name="winpr-utils" />
+        <package name="suckless-tools" />
+        <package name="gnome-themes-extra" />
+        <package name="adwaita-icon-theme" />
+        <package name="freerdp2-x11" />
+        <package name="freerdp2-wayland" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Applications & File Management                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="chromium" />
+        <package name="firefox-esr" />
+        <package name="thunar" />
+        <package name="gvfs" />
+        <package name="gvfs-backends" />
+        <package name="xfce4-terminal" />
+        <package name="xfce4-taskmanager" />
+        <package name="mousepad" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Virtualization & KVM                                        -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="qemu-kvm" />
+        <package name="libvirt-daemon-system" />
+        <package name="libvirt-clients" />
+        <package name="bridge-utils" />
+        <package name="virt-manager" />
+        <package name="dnsmasq" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Additional CLI & System Tools                               -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="cron" />
+        <package name="git" />
+        <package name="rsync" />
+        <package name="acl" />
+        <package name="tree" />
+        <package name="mc" />
+        <package name="systemd-resolved" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
+    <packages type="bootstrap">
+        <package name="apt" />
+        <package name="ca-certificates" />
+        <package name="debian-archive-keyring" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
+    <users>
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
+        <user
+            id="10001"
+            home="/home/admin"
+            name="admin"
+            password="admin"
+            pwdformat="plain"
+            groups="admin:10001,sudo,users,libvirt"
+            shell="/bin/bash"
+        />
+    </users>
+
+</image>
