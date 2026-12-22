@@ -31,9 +31,9 @@
     </Network>
   </NetworkSection>
 
-  <VirtualSystem ovf:id="bookworm-pritunl">
+  <VirtualSystem ovf:id="bookworm-desktop">
     <Info>A virtual machine</Info>
-    <Name>bookworm-pritunl</Name>
+    <Name>bookworm-desktop</Name>
 
     <!-- Debian 9 (64-bit) identifier supported natively in ESXi 7.0 -->
     <OperatingSystemSection ovf:id="96" vmw:osType="debian9_64Guest">
@@ -46,7 +46,7 @@
         <vssd:ElementName>Virtual Hardware Family</vssd:ElementName>
         <vssd:InstanceID>0</vssd:InstanceID>
         <vssd:VirtualSystemIdentifier
-                >bookworm-pritunl</vssd:VirtualSystemIdentifier>
+                >bookworm-desktop</vssd:VirtualSystemIdentifier>
         <vssd:VirtualSystemType>vmx-13</vssd:VirtualSystemType>
       </System>
 
