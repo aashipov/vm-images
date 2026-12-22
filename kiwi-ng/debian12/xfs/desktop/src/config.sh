@@ -23,6 +23,7 @@ systemctl enable qemu-guest-agent
 systemctl enable xrdp
 systemctl enable libvirtd
 systemctl disable dnsmasq
+systemctl disable cockpit.socket
 # Enable first boot service
 systemctl enable first-boot.service
 
