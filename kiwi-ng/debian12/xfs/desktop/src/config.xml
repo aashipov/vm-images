@@ -19,7 +19,7 @@
             eficsm="true"
             filesystem="xfs"
             initrd_system="none"
-            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8"
         >
             <bootloader
                 name="grub2"
