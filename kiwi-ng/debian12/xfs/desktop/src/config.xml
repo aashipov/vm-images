@@ -27,7 +27,7 @@
                 output_console="console serial"
                 serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
             />
-            <size unit="G">3</size>
+            <size unit="G">4</size>
         </type>
         <packagemanager>apt</packagemanager>
         <rpm-check-signatures>false</rpm-check-signatures>
@@ -103,6 +103,7 @@
         <package name="tzdata" />
         <package name="qemu-guest-agent" />
         <package name="open-vm-tools" />
+        <package name="hyperv-daemons" />
     </packages>
 
     <!-- ============================================================ -->
@@ -208,6 +209,11 @@
         <package name="virt-manager" />
         <package name="dnsmasq" />
         <package name="qemu-utils" />
+        <package name="cockpit" />
+        <package name="cockpit-machines" />
+        <package name="qemu-system" />
+        <package name="virtinst" />
+        <package name="ovmf" />
     </packages>
 
     <!-- ============================================================ -->

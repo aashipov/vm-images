@@ -24,12 +24,23 @@ flip_hypervisor() {
 
     case "$VIRT" in
         *kvm*|*qemu*|*QEMU*)
-            systemctl disable --now vmtoolsd.service open-vm-tools.service vgauthd.service 2>/dev/null || true
+            systemctl disable --now vmtoolsd.service open-vm-tools.service vgauthd.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
             systemctl enable --now qemu-guest-agent.service 2>/dev/null || true
             ;;
         *vmware*|*VMware*)
-            systemctl disable --now qemu-guest-agent.service 2>/dev/null || true
+            systemctl disable --now qemu-guest-agent.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
             systemctl enable --now vmtoolsd.service open-vm-tools.service vgauthd.service 2>/dev/null || true
+            ;;
+        *oracle*|*Oracle*|*virtualbox*|*VirtualBox*|*innotek*)
+            systemctl disable --now qemu-guest-agent.service vmtoolsd.service open-vm-tools.service vgauthd.service hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
+            systemctl enable --now virtualbox-guest-utils.service vboxadd.service vboxadd-service.service 2>/dev/null || true
+            ;;
+        *microsoft*|*Microsoft*)
+            systemctl disable --now qemu-guest-agent.service vmtoolsd.service open-vm-tools.service vgauthd.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service 2>/dev/null || true
+            systemctl enable --now hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
+            ;;
+        *)
+            systemctl disable --now qemu-guest-agent.service vmtoolsd.service open-vm-tools.service vgauthd.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
             ;;
     esac
 }
