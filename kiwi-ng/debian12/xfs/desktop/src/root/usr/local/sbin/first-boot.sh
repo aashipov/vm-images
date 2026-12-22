@@ -5,7 +5,19 @@ set -ex
 #  Mimic `cloud-init` as `first-boot.service`
 # ------------------------------------------------------------
 
-
+generate_certificates() {
+    # 1. Generate host SSH keys if missing
+    /usr/bin/ssh-keygen -A
+    make-ssl-cert generate-default-snakeoil --force-overwrite
+    openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/xrdp/key.pem -out /etc/xrdp/cert.pem -days 3650 -subj "/CN=$(hostname -f)"
+    xrdp-keygen xrdp auto
+    chown root:root /etc/xrdp/cert.pem
+    chmod 644 /etc/xrdp/cert.pem
+    chown root:xrdp /etc/xrdp/key.pem
+    chmod 640 /etc/xrdp/key.pem
+    chown root:xrdp /etc/xrdp/rsakeys.ini
+    chmod 640 /etc/xrdp/rsakeys.ini
+}
 
 flip_hypervisor() {
     VIRT=$(systemd-detect-virt 2>/dev/null || cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo "unknown")
@@ -75,18 +87,7 @@ clean_up() {
     systemctl daemon-reload
 }
 
-# 1. Generate host SSH keys if missing
-/usr/bin/ssh-keygen -A
-make-ssl-cert generate-default-snakeoil --force-overwrite
-openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/xrdp/key.pem -out /etc/xrdp/cert.pem -days 3650 -subj "/CN=$(hostname -f)"
-xrdp-keygen xrdp auto
-chown root:root /etc/xrdp/cert.pem
-chmod 644 /etc/xrdp/cert.pem
-chown root:xrdp /etc/xrdp/key.pem
-chmod 640 /etc/xrdp/key.pem
-chown root:xrdp /etc/xrdp/rsakeys.ini
-chmod 640 /etc/xrdp/rsakeys.ini
-
+generate_certificates
 flip_hypervisor
 expand_partitions
 adjust_default_network
