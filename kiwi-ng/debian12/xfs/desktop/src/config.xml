@@ -207,6 +207,7 @@
         <package name="bridge-utils" />
         <package name="virt-manager" />
         <package name="dnsmasq" />
+        <package name="qemu-utils" />
     </packages>
 
     <!-- ============================================================ -->
