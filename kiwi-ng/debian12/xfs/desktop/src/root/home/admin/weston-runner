@@ -30,7 +30,7 @@ unset WESTON_INI
 generate_cert() {
     if [ ! -f "${CONFIG_DIR}/$(hostname).key" ]
     then
-        winpr-makecert3 -rdp -path "${CONFIG_DIR}"
+        winpr-makecert -rdp -path "${CONFIG_DIR}"
     fi
 }
 
