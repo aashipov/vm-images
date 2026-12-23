@@ -19,6 +19,7 @@ update-locale LANG=en_US.UTF-8
 usermod -aG ssl-cert xrdp
 systemctl enable ssh
 systemctl enable NetworkManager
+systemctl disable networking || true
 systemctl enable qemu-guest-agent
 systemctl enable xrdp
 systemctl enable libvirtd
@@ -33,6 +34,14 @@ rm -f /var/lib/dbus/machine-id
 rm -f /etc/ssh/ssh_host_*
 rm -f /etc/xrdp/cert.pem /etc/xrdp/key.pem /etc/xrdp/rsakeys.ini
 rm -f /etc/ssl/certs/ssl-cert-snakeoil.pem /etc/ssl/private/ssl-cert-snakeoil.key
+
+rm -f /etc/resolv.conf
+ln -sf /run/resolvconf/resolv.conf /etc/resolv.conf
+mkdir -p /run/resolvconf
+resolvconf -u
+
+apt-get clean
+rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/*
 
 # fix admin user
 chown -R 10001:10001 /home/admin/

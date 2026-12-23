@@ -10,7 +10,7 @@ services:
       sh -c '
         set -e
         rm -rf /work/out
-        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/out
+        kiwi-ng --debug --type=oem system build --description=/work/src --target-dir=/work/out
       '
 
   compress-image:
