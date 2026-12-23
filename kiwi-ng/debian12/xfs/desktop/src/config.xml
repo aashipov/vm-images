@@ -215,6 +215,7 @@
         <package name="libspa-0.2-bluetooth" />
         <package name="pavucontrol" />
         <package name="alsa-utils" />
+        <package name="firmware-sof-signed" />
     </packages>
 
     <!-- ============================================================ -->
