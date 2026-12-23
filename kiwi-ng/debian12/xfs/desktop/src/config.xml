@@ -40,7 +40,7 @@
     <repository
         type="apt-deb"
         distribution="bookworm"
-        components="main"
+        components="main non-free-firmware"
         use_for_bootstrap="true"
     >
         <source path="https://deb.debian.org/debian">
@@ -52,7 +52,7 @@
     <repository
         type="apt-deb"
         distribution="bookworm-updates"
-        components="main"
+        components="main non-free-firmware"
         use_for_bootstrap="true"
     >
         <source path="https://deb.debian.org/debian">
@@ -64,7 +64,7 @@
     <repository
         type="apt-deb"
         distribution="bookworm-security"
-        components="main"
+        components="main non-free-firmware"
         use_for_bootstrap="true"
     >
         <source path="https://security.debian.org/debian-security">
@@ -133,6 +133,9 @@
         <package name="curl" />
         <package name="wget" />
         <package name="ca-certificates" />
+        <package name="firmware-iwlwifi" />
+        <package name="wpasupplicant" />
+        <package name="wireless-regdb" />
     </packages>
 
     <!-- ============================================================ -->
@@ -188,6 +191,17 @@
         <package name="xfce4-terminal" />
         <package name="xfce4-taskmanager" />
         <package name="mousepad" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Intel GPU, Vulkan & Media Acceleration                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="mesa-vulkan-drivers" />
+        <package name="libgl1-mesa-dri" />
+        <package name="intel-media-va-driver" />
+        <package name="firmware-misc-nonfree" />
+        <package name="vulkan-tools" />
     </packages>
 
     <!-- ============================================================ -->
