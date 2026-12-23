@@ -122,6 +122,7 @@
     <packages type="image">
         <package name="network-manager" />
         <package name="ifupdown" />
+        <package name="isc-dhcp-client" />
         <package name="resolvconf" />
         <package name="iproute2" />
         <package name="iputils-ping" />
