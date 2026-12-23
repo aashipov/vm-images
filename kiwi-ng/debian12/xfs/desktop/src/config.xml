@@ -274,7 +274,7 @@
             name="admin"
             password="admin"
             pwdformat="plain"
-            groups="admin:10001,sudo,users,libvirt"
+            groups="admin:10001,sudo,users,libvirt,kvm,input,audio,video,render"
             shell="/bin/bash"
         />
     </users>

@@ -41,5 +41,3 @@ rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/*
 
 # fix admin user
 chown -R 10001:10001 /home/admin/
-usermod -aG input admin
-usermod -aG input,audio,video,render admin
