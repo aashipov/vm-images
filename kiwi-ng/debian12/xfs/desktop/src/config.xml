@@ -204,6 +204,7 @@
         <package name="cockpit-machines" />
         <package name="virtinst" />
         <package name="ovmf" />
+        <package name="gir1.2-spiceclientgtk-3.0" />
     </packages>
 
     <!-- ============================================================ -->
