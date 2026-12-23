@@ -1,0 +1,13 @@
+# /etc/network/interfaces include to enable connectivity over eth0
+
+auto eth0
+allow-hotplug eth0
+iface eth0 inet dhcp
+
+# --- Static IP Configuration (comment out 'iface eth0 inet dhcp' above to use) ---
+#auto eth0
+#iface eth0 inet static
+#    address 192.168.1.100/24
+#    gateway 192.168.1.1
+#    dns-nameservers 192.168.1.1 8.8.8.8
+#    dns-search sys.com
