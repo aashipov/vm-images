@@ -122,7 +122,7 @@ cd kiwi-ng/debian12/xfs/pritunl
 docker compose up --remove-orphans
 ```
 
-### Desktop (VM host)
+### Desktop / VM host
 
 ```sh
 cd kiwi-ng/debian12/xfs/desktop
@@ -130,7 +130,7 @@ sudo rm -rf ./out/
 docker compose up --remove-orphans
 ```
 
-Connect as `admin/admin` via RDP/SSH or launch `startx` from hypervisor TTY
+Connect as `admin/admin` via RDP/SSH or launch `startx` from hypervisor TTY, fits baremetal as well
 
 ## Troubleshooting
 
