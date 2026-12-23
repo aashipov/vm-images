@@ -205,6 +205,19 @@
     </packages>
 
     <!-- ============================================================ -->
+    <!--  Audio (PipeWire + PulseAudio Compatibility)                 -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="pipewire" />
+        <package name="pipewire-audio" />
+        <package name="pipewire-pulse" />
+        <package name="wireplumber" />
+        <package name="libspa-0.2-bluetooth" />
+        <package name="pavucontrol" />
+        <package name="alsa-utils" />
+    </packages>
+
+    <!-- ============================================================ -->
     <!--  Virtualization & KVM                                        -->
     <!-- ============================================================ -->
     <packages type="image">

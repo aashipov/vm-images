@@ -23,6 +23,7 @@ systemctl disable networking || true
 #systemctl enable qemu-guest-agent
 systemctl enable xrdp
 systemctl enable libvirtd
+systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service
 systemctl disable dnsmasq
 systemctl disable cockpit.socket
 # Enable first boot service
@@ -41,3 +42,4 @@ rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/*
 # fix admin user
 chown -R 10001:10001 /home/admin/
 usermod -aG input admin
+usermod -aG input,audio,video,render admin
