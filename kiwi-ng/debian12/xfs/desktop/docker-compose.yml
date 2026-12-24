@@ -33,6 +33,9 @@ services:
           debian.x86_64-bookworm-xfs-desktop.raw \
           debian.x86_64-bookworm-xfs-desktop.vmdk
 
+        qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic debian.x86_64-bookworm-xfs-desktop.raw debian.x86_64-bookworm-xfs-desktop.vhdx
+        zstd -T0 -9 debian.x86_64-bookworm-xfs-desktop.vhdx -o debian.x86_64-bookworm-xfs-desktop.vhdx.zst
+
         cp /work/template.ovf ./
         tar --format=ustar -cvf debian.x86_64-bookworm-xfs-desktop.ova template.ovf debian.x86_64-bookworm-xfs-desktop.vmdk
 
