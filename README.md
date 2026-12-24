@@ -1,6 +1,6 @@
 # VM disk images
 
-'Infrastructure as Code' doctrine is gaining popularity. A rare 'pre-fabricated' 'golden image' is flexible enough or fits a particular purpose. 
+'Infrastructure as Code' doctrine is gaining popularity. A rare 'pre-fabricated' 'golden image' is flexible enough or fits a particular purpose.
 
 RedHat, Inc advise [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) (which is faster and can only grow, `ext4` can also shrink).
 
@@ -123,6 +123,15 @@ docker compose up --remove-orphans
 ```
 
 ### Desktop / VM host
+
+Download keyboard layout indicator
+
+```sh
+curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
+tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
+```
+
+Build images
 
 ```sh
 cd kiwi-ng/debian12/xfs/desktop

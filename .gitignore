@@ -1,5 +1,6 @@
 *.qcow2
 *.raw
+*.tar.gz
 
 kiwi-ng-cache/
 
@@ -21,3 +22,4 @@ debos/debian13/xfs/cloud-init/.env
 apt-cacher-ng/
 
 kiwi-ng/debian12/xfs/desktop/out/
+getxkblayout
