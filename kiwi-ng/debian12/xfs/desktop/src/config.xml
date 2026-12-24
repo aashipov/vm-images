@@ -30,7 +30,6 @@
             <size unit="G">4</size>
         </type>
         <packagemanager>apt</packagemanager>
-        <rpm-check-signatures>false</rpm-check-signatures>
         <version>bookworm-xfs-desktop</version>
     </preferences>
 
@@ -78,11 +77,13 @@
     <!--  Bootloader, Kernel & Storage                                -->
     <!-- ============================================================ -->
     <packages type="image">
-        <package name="grub-efi-amd64" />
         <package name="grub-pc-bin" />
+        <package name="grub-efi-amd64" />
+        <package name="grub-efi-amd64-bin" />
         <package name="initramfs-tools" />
         <package name="lvm2" />
         <package name="xfsprogs" />
+        <package name="dosfstools" />
         <package name="parted" />
         <package name="linux-image-amd64" />
         <package name="firmware-linux-free" />
@@ -178,6 +179,7 @@
         <package name="adwaita-icon-theme" />
         <package name="freerdp2-x11" />
         <package name="freerdp2-wayland" />
+        <package name="xscreensaver" />
     </packages>
 
     <!-- ============================================================ -->
