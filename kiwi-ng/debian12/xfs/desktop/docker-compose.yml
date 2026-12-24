@@ -31,11 +31,12 @@ services:
 
         qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic debian.x86_64-bookworm-xfs-desktop.raw debian.x86_64-bookworm-xfs-desktop.vhdx
         zstd -T0 -9 debian.x86_64-bookworm-xfs-desktop.vhdx -o debian.x86_64-bookworm-xfs-desktop.vhdx.zst
+        zip -9 debian.x86_64-bookworm-xfs-desktop.vhdx.zip debian.x86_64-bookworm-xfs-desktop.vhdx
 
         cp /work/template.ovf ./
         tar --format=ustar -cvf debian.x86_64-bookworm-xfs-desktop.ova template.ovf debian.x86_64-bookworm-xfs-desktop.vmdk
 
-        for img in *.qcow2 *.vmdk *.ova
+        for img in *.qcow2 *.vmdk *.ova *.zip
         do
           [ -e "$$img" ] || continue;
           sha256sum "$$img" > "$$img.sha256sum.txt";
