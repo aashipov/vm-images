@@ -38,6 +38,15 @@ flip_hypervisor() {
         *microsoft*|*Microsoft*)
             systemctl disable --now qemu-guest-agent.service vmtoolsd.service open-vm-tools.service vgauthd.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service 2>/dev/null || true
             systemctl enable --now hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true
+            mkdir -p /etc/X11/xorg.conf.d
+cat << 'EOF' > /etc/X11/xorg.conf.d/99-hyperv-fbdev.conf
+Section "Device"
+    Identifier "HyperV-VGA"
+    Driver "fbdev"
+    BusID "PCI:0:8:0"
+    Option "fbdev" "/dev/fb0"
+EndSection
+EOF
             ;;
         *)
             systemctl disable --now qemu-guest-agent.service vmtoolsd.service open-vm-tools.service vgauthd.service virtualbox-guest-utils.service vboxadd.service vboxadd-service.service hyperv-daemons.service hv-kvp-daemon.service hv-vss-daemon.service hv-fcopy-daemon.service 2>/dev/null || true

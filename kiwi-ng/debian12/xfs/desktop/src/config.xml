@@ -169,6 +169,7 @@
         <package name="xinit" />
         <package name="xserver-xorg" />
         <package name="xserver-xorg-input-libinput" />
+        <package name="xserver-xorg-video-fbdev" />
         <package name="openbox" />
         <package name="tint2" />
         <package name="x11-xkb-utils" />
