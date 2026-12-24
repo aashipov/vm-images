@@ -25,7 +25,6 @@ systemctl enable xrdp
 systemctl enable libvirtd
 systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service
 systemctl disable dnsmasq
-systemctl disable cockpit.socket
 # Enable first boot service
 systemctl enable first-boot.service
 
