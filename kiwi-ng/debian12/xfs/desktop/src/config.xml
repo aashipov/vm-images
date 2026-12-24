@@ -180,6 +180,8 @@
         <package name="freerdp2-x11" />
         <package name="freerdp2-wayland" />
         <package name="xscreensaver" />
+        <package name="fonts-liberation" />
+        <package name="fonts-liberation2" />
     </packages>
 
     <!-- ============================================================ -->
