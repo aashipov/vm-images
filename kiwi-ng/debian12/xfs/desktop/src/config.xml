@@ -170,6 +170,8 @@
         <package name="xserver-xorg" />
         <package name="xserver-xorg-input-libinput" />
         <package name="openbox" />
+        <package name="tint2" />
+        <package name="x11-xkb-utils" />
         <package name="weston" />
         <package name="xrdp" />
         <package name="xorgxrdp" />
@@ -192,6 +194,7 @@
         <package name="thunar" />
         <package name="gvfs" />
         <package name="gvfs-backends" />
+        <package name="gvfs-fuse" />
         <package name="xfce4-terminal" />
         <package name="xfce4-taskmanager" />
         <package name="mousepad" />
