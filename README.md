@@ -139,7 +139,7 @@ sudo rm -rf ./out/
 docker compose up --remove-orphans
 ```
 
-Deploy a raw to storage device `/dev/sdXYZ` (memory stick, SSD/HDD)
+Deploy a raw to a block device `/dev/sdXYZ` (USB memory stick/SSD/HDD)
 
 ```sh
 sudo dd if=out/debian.x86_64-bookworm-xfs-desktop.raw of=/dev/sdXYZ bs=4M conv=fsync oflag=direct status=progress
