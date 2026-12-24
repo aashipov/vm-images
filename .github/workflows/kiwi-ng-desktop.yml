@@ -23,10 +23,10 @@ jobs:
         run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml bookworm
 
       - name: getxkblayout
-        working-directory: kiwi-ng
         run: |
+          mkdir -p ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
           curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
-          tar -xzvf getxkblayout.tar.gz -C ./debian12/xfs/desktop/src/root/usr/local/bin/
+          tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
 
       - name: desktop
         working-directory: kiwi-ng/debian12/xfs/desktop
