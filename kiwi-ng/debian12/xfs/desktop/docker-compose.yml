@@ -35,7 +35,7 @@ services:
         cp /work/template.ovf ./
         tar --format=ustar -cvf debian.x86_64-bookworm-xfs-desktop.ova template.ovf debian.x86_64-bookworm-xfs-desktop.vmdk
 
-        for img in *.qcow2 *.vmdk *.ova *.zst
+        for img in *-zstd.qcow2 *.ova *.zst
         do
           [ -e "$$img" ] || continue;
           sha256sum "$$img" > "$$img.sha256sum.txt";
