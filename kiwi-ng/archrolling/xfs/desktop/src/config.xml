@@ -37,12 +37,6 @@
     <!--  Repositories                                                -->
     <!-- ============================================================ -->
     <repository alias="core" use_for_bootstrap="true">
-        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
-    </repository>
-    <repository alias="extra" use_for_bootstrap="true">
-        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
-    </repository>
-    <repository alias="core" use_for_bootstrap="true">
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
     <repository alias="extra" use_for_bootstrap="true">
@@ -63,6 +57,12 @@
         <source
             path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
         />
+    </repository>
+    <repository alias="core" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
     </repository>
 
     <!-- ============================================================ -->
