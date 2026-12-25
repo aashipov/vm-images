@@ -1,7 +1,24 @@
 name: kiwi-ng-desktop
+run-name: "${{ inputs.distro }} ${{ inputs.suite }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      distro:
+        description: "distro"
+        required: true
+        default: "debian"
+        type: choice
+        options:
+          - "debian"
+      suite:
+        description: "suite"
+        required: true
+        default: "12"
+        type: choice
+        options:
+          - ""
+          - "12"
 
 jobs:
   build:
@@ -20,16 +37,16 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml bookworm
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml ${{ inputs.distro }}${{ inputs.suite }}
 
       - name: getxkblayout
         run: |
-          mkdir -p ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
+          mkdir -p ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
           curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
-          tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
+          tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
 
-      - name: desktop
-        working-directory: kiwi-ng/debian12/xfs/desktop
+      - name: build
+        working-directory: kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop
         run: docker compose up --build
 
       - name: Create Release and Upload Assets
