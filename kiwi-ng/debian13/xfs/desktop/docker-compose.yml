@@ -1,6 +1,6 @@
 services:
   build:
-    image: aashipov/vm-images:kiwi-ng-debian12
+    image: aashipov/vm-images:kiwi-ng-debian13
     privileged: true
     volumes:
       - /dev:/dev
@@ -14,7 +14,7 @@ services:
       '
 
   compress-image:
-    image: aashipov/vm-images:kiwi-ng-debian12
+    image: aashipov/vm-images:kiwi-ng-debian13
     depends_on:
       build:
         condition: service_completed_successfully
