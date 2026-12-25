@@ -17,7 +17,11 @@ sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
 locale-gen
 
 # visudo
-ln -s /usr/bin/vim /usr/bin/vi
+ln -sf /usr/bin/vim /usr/bin/vi
+# Configure sudoers permissions
+chown root:root /etc/sudoers.d/10-wheel
+chmod 0440 /etc/sudoers.d/10-wheel
+visudo -cf /etc/sudoers.d/10-wheel
 
 # xrdp with xorkxrdp
 pacman -U --noconfirm /tmp/xrdp*.pkg.tar.zst
