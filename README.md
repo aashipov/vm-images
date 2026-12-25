@@ -128,10 +128,12 @@ Download keyboard layout indicator
 
 ```sh
 curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
+mkdir -p ./kiwi-ng/debian{12,13}/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
+tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian13/xfs/desktop/src/root/usr/local/bin/
 ```
 
-Build images
+#### Debian 12
 
 ```sh
 cd kiwi-ng/debian12/xfs/desktop
@@ -143,6 +145,20 @@ Deploy a raw to a block device `/dev/sdXYZ` (USB memory stick/SSD/HDD)
 
 ```sh
 sudo dd if=out/debian.x86_64-12-xfs-desktop.raw of=/dev/sdXYZ bs=4M conv=fsync oflag=direct status=progress
+```
+
+#### Debian 13
+
+```sh
+cd kiwi-ng/debian13/xfs/desktop
+sudo rm -rf ./out/
+docker compose up --remove-orphans
+```
+
+Deploy a raw to a block device `/dev/sdXYZ` (USB memory stick/SSD/HDD)
+
+```sh
+sudo dd if=out/debian.x86_64-13-xfs-desktop.raw of=/dev/sdXYZ bs=4M conv=fsync oflag=direct status=progress
 ```
 
 Connect as `admin/admin` via RDP/SSH or launch `startx` from hypervisor TTY, fits baremetal as well

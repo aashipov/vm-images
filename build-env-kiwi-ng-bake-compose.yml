@@ -13,6 +13,12 @@ services:
       context: build-env/kiwi-ng/debian
       dockerfile: debian12.Dockerfile
 
+  debian13:
+    image: aashipov/vm-images:kiwi-ng-debian13
+    build:
+      context: build-env/kiwi-ng/debian
+      dockerfile: debian13.Dockerfile
+
   fedora34:
     image: aashipov/vm-images:kiwi-ng-fedora34
     build:
