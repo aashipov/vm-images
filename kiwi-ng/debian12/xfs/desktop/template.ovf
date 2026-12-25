@@ -10,7 +10,7 @@
 >
 
   <References>
-    <File ovf:id="file1" ovf:href="debian.x86_64-bookworm-xfs-desktop.vmdk" />
+    <File ovf:id="file1" ovf:href="debian.x86_64-12-xfs-desktop.vmdk" />
   </References>
 
   <DiskSection>
@@ -31,9 +31,9 @@
     </Network>
   </NetworkSection>
 
-  <VirtualSystem ovf:id="bookworm-desktop">
+  <VirtualSystem ovf:id="debian-12-desktop">
     <Info>A virtual machine</Info>
-    <Name>bookworm-desktop</Name>
+    <Name>debian-12-desktop</Name>
 
     <!-- Debian 9 (64-bit) identifier supported natively in ESXi 7.0 -->
     <OperatingSystemSection ovf:id="96" vmw:osType="debian9_64Guest">
@@ -46,7 +46,7 @@
         <vssd:ElementName>Virtual Hardware Family</vssd:ElementName>
         <vssd:InstanceID>0</vssd:InstanceID>
         <vssd:VirtualSystemIdentifier
-                >bookworm-desktop</vssd:VirtualSystemIdentifier>
+                >debian-12-desktop</vssd:VirtualSystemIdentifier>
         <vssd:VirtualSystemType>vmx-13</vssd:VirtualSystemType>
       </System>
 
