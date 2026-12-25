@@ -48,7 +48,7 @@ jobs:
           tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
 
       - name: Download xrdp with xorgxrdp for Arch
-        if: inputs.distro == 'debian'
+        if: inputs.distro == 'arch'
         run: |
           mkdir -p kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
           cd kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
