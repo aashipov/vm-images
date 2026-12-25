@@ -3,7 +3,7 @@
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
-        <specification>Debian Bookworm Desktop Image on XFS</specification>
+        <specification>Debian Desktop / VM Host Image on XFS</specification>
     </description>
 
     <!-- ============================================================ -->
@@ -30,7 +30,7 @@
             <size unit="G">4</size>
         </type>
         <packagemanager>apt</packagemanager>
-        <version>bookworm-xfs-desktop</version>
+        <version>12-xfs-desktop</version>
     </preferences>
 
     <!-- ============================================================ -->

@@ -25,15 +25,15 @@ services:
         set -ex
         cd /work/out
 
-        qemu-img convert -O qcow2 -c -o compression_type=zstd debian.x86_64-bookworm-xfs-desktop.raw debian.x86_64-bookworm-xfs-desktop-zstd.qcow2
+        qemu-img convert -O qcow2 -c -o compression_type=zstd debian.x86_64-12-xfs-desktop.raw debian.x86_64-12-xfs-desktop-zstd.qcow2
 
-        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic debian.x86_64-bookworm-xfs-desktop.raw debian.x86_64-bookworm-xfs-desktop.vmdk
+        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic debian.x86_64-12-xfs-desktop.raw debian.x86_64-12-xfs-desktop.vmdk
 
-        qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic debian.x86_64-bookworm-xfs-desktop.raw debian.x86_64-bookworm-xfs-desktop.vhdx
-        zstd -T0 -9 debian.x86_64-bookworm-xfs-desktop.vhdx -o debian.x86_64-bookworm-xfs-desktop.vhdx.zst
+        qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic debian.x86_64-12-xfs-desktop.raw debian.x86_64-12-xfs-desktop.vhdx
+        zstd -T0 -9 debian.x86_64-12-xfs-desktop.vhdx -o debian.x86_64-12-xfs-desktop.vhdx.zst
 
         cp /work/template.ovf ./
-        tar --format=ustar -cvf debian.x86_64-bookworm-xfs-desktop.ova template.ovf debian.x86_64-bookworm-xfs-desktop.vmdk
+        tar --format=ustar -cvf debian.x86_64-12-xfs-desktop.ova template.ovf debian.x86_64-12-xfs-desktop.vmdk
 
         for img in *-zstd.qcow2 *.ova *.zst
         do
