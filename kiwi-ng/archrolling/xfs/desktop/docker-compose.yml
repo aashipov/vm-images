@@ -1,0 +1,43 @@
+services:
+  build:
+    image: aashipov/vm-images:kiwi-ng-archrolling
+    privileged: true
+    volumes:
+      - /dev:/dev
+      - .:/work
+      - ./../../../../kiwi-ng-cache/archrolling:/var/cache/kiwi
+    command: |
+      sh -c '
+        set -e
+        rm -rf /work/out
+        kiwi-ng --debug --type=oem system build --description=/work/src --target-dir=/work/out
+      '
+
+  compress-image:
+    image: aashipov/vm-images:kiwi-ng-archrolling
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    volumes:
+      - .:/work
+    command: |
+      sh -c '
+        set -ex
+        cd /work/out
+
+        qemu-img convert -O qcow2 -c -o compression_type=zstd arch.x86_64-rolling-xfs-desktop.raw arch.x86_64-rolling-xfs-desktop-zstd.qcow2
+
+        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic arch.x86_64-rolling-xfs-desktop.raw arch.x86_64-rolling-xfs-desktop.vmdk
+
+        qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic arch.x86_64-rolling-xfs-desktop.raw arch.x86_64-rolling-xfs-desktop.vhdx
+        zstd -T0 -9 arch.x86_64-rolling-xfs-desktop.vhdx -o arch.x86_64-rolling-xfs-desktop.vhdx.zst
+
+        cp /work/template.ovf ./
+        tar --format=ustar -cvf arch.x86_64-rolling-xfs-desktop.ova template.ovf arch.x86_64-rolling-xfs-desktop.vmdk
+
+        for img in *-zstd.qcow2 *.ova *.zst
+        do
+          [ -e "$$img" ] || continue;
+          sha256sum "$$img" > "$$img.sha256sum.txt";
+        done
+      '
