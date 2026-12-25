@@ -16,6 +16,14 @@ ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
 sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
 locale-gen
 
+# visudo
+ln -s /usr/bin/vim /usr/bin/vi
+
+# xrdp with xorkxrdp
+pacman -U --noconfirm /tmp/xrdp*.pkg.tar.zst
+pacman -U --noconfirm /tmp/xorgxrdp*.pkg.tar.zst
+systemctl enable xrdp
+
 # Enable core system services
 systemctl enable sshd
 systemctl enable NetworkManager
@@ -44,6 +52,8 @@ rm -f /etc/ssh/ssh_host_*
 rm -f /etc/xrdp/cert.pem /etc/xrdp/key.pem /etc/xrdp/rsakeys.ini
 
 pacman -Scc --noconfirm
+rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/gtk-doc/*
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' -exec rm -rf {} +
 rm -rf /tmp/* /var/tmp/*
 
 # fix admin user

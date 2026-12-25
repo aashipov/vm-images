@@ -37,6 +37,12 @@
     <!--  Repositories                                                -->
     <!-- ============================================================ -->
     <repository alias="core" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+    </repository>
+    <repository alias="core" use_for_bootstrap="true">
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
     <repository alias="extra" use_for_bootstrap="true">
@@ -49,16 +55,14 @@
         <source path="https://geo.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
     <repository alias="core" use_for_bootstrap="true">
-        <source path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch" />
+        <source
+            path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
+        />
     </repository>
     <repository alias="extra" use_for_bootstrap="true">
-        <source path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch" />
-    </repository>
-    <repository alias="core" use_for_bootstrap="true">
-        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
-    </repository>
-    <repository alias="extra" use_for_bootstrap="true">
-        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+        <source
+            path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
+        />
     </repository>
 
     <!-- ============================================================ -->
@@ -74,7 +78,10 @@
         <package name="parted" />
         <package name="gptfdisk" />
         <package name="linux" />
-        <package name="linux-firmware" />
+        <package name="linux-firmware-intel" />
+        <package name="linux-firmware-whence" />
+        <package name="intel-ucode" />
+        <package name="amd-ucode" />
     </packages>
 
     <!-- ============================================================ -->
@@ -201,7 +208,8 @@
         <package name="libvirt" />
         <package name="virt-manager" />
         <package name="dnsmasq" />
-        <package name="qemu-desktop" />
+        <package name="qemu-system-x86" />
+        <package name="qemu-img" />
         <package name="virt-install" />
         <package name="edk2-ovmf" />
         <package name="spice-gtk" />

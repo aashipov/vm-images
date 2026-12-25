@@ -158,6 +158,15 @@ docker compose up --remove-orphans
 
 #### Arch Rolling
 
+Download xrdp and xorgxrdp
+
+```sh
+mkdir -p kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
+cd kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
+curl -LO https://github.com/aashipov/vm-images/releases/download/store/xrdp-0.10.7-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
+```
+
 ```sh
 cd kiwi-ng/archrolling/xfs/desktop
 sudo rm -rf ./out/
