@@ -8,7 +8,6 @@ set -ex
 generate_certificates() {
     # 1. Generate host SSH keys if missing
     /usr/bin/ssh-keygen -A
-    make-ssl-cert generate-default-snakeoil --force-overwrite
     openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/xrdp/key.pem -out /etc/xrdp/cert.pem -days 3650 -subj "/CN=$(hostname -f)"
     xrdp-keygen xrdp auto
     chown root:root /etc/xrdp/cert.pem
@@ -100,13 +99,6 @@ EOF
     unset DEFAULT_NETWORK_NAME NETWORK_XML
 }
 
-clean_dns_up() {
-    rm -f /etc/resolv.conf
-    ln -sf /run/resolvconf/resolv.conf /etc/resolv.conf
-    mkdir -p /run/resolvconf
-    resolvconf -u
-}
-
 clean_up() {
     # 5. Clean up one-off service and script
     systemctl disable first-boot.service
@@ -118,5 +110,4 @@ generate_certificates
 flip_hypervisor
 expand_partitions
 adjust_default_network
-clean_dns_up
 clean_up

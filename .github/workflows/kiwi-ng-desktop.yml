@@ -7,17 +7,18 @@ on:
       distro:
         description: "distro"
         required: true
-        default: "debian"
+        default: "arch"
         type: choice
         options:
           - "debian"
+          - "arch"
       suite:
         description: "suite"
         required: true
-        default: "13"
+        default: "rolling"
         type: choice
         options:
-          - ""
+          - "rolling"
           - "12"
           - "13"
 
@@ -45,6 +46,14 @@ jobs:
           mkdir -p ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
           curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
           tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
+
+      - name: Download xrdp with xorgxrdp for Arch
+        if: inputs.distro == 'debian'
+        run: |
+          mkdir -p kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
+          cd kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
+          curl -LO https://github.com/aashipov/vm-images/releases/download/store/xrdp-0.10.7-1-x86_64.pkg.tar.zst
+          curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
 
       - name: build
         working-directory: kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop
