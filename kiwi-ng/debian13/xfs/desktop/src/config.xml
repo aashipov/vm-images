@@ -87,6 +87,8 @@
         <package name="parted" />
         <package name="linux-image-amd64" />
         <package name="firmware-linux-free" />
+        <package name="intel-microcode" />
+        <package name="amd64-microcode" />
     </packages>
 
     <!-- ============================================================ -->

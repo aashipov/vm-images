@@ -1,6 +1,7 @@
 *.qcow2
 *.raw
 *.tar.gz
+*.pkg.tar.zst
 
 kiwi-ng-cache/
 
@@ -24,3 +25,4 @@ apt-cacher-ng/
 getxkblayout
 kiwi-ng/debian12/xfs/desktop/out/
 kiwi-ng/debian13/xfs/desktop/out/
+kiwi-ng/archrolling/xfs/desktop/out/

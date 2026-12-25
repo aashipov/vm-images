@@ -1,6 +1,6 @@
 services:
-  arch:
-    image: aashipov/vm-images:kiwi-ng-arch
+  archrolling:
+    image: aashipov/vm-images:kiwi-ng-archrolling
     build:
       context: build-env/kiwi-ng/arch
       dockerfile: Dockerfile

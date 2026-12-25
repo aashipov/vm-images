@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<image schemaversion="7.4" name="arch">
+    <description type="system">
+        <author>Admin</author>
+        <contact>admin@example.com</contact>
+        <specification>Arch Linux Desktop / VM Host Image on XFS</specification>
+    </description>
+
+    <!-- ============================================================ -->
+    <!--  Shared & Profile-Specific Preferences                       -->
+    <!-- ============================================================ -->
+    <preferences>
+        <type
+            image="oem"
+            format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
+            efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
+            initrd_system="none"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8"
+        >
+            <bootloader
+                name="grub2"
+                input_console="console serial"
+                output_console="console serial"
+                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+            />
+            <size unit="G">6</size>
+        </type>
+        <version>rolling-xfs-desktop</version>
+        <packagemanager>pacman</packagemanager>
+    </preferences>
+
+    <!-- ============================================================ -->
+    <!--  Repositories                                                -->
+    <!-- ============================================================ -->
+    <repository alias="core" use_for_bootstrap="true">
+        <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
+    </repository>
+    <repository alias="core" use_for_bootstrap="true">
+        <source path="https://geo.mirror.pkgbuild.com/$repo/os/$arch" />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source path="https://geo.mirror.pkgbuild.com/$repo/os/$arch" />
+    </repository>
+    <repository alias="core" use_for_bootstrap="true">
+        <source
+            path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source
+            path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="core" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+    </repository>
+    <repository alias="extra" use_for_bootstrap="true">
+        <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
+    </repository>
+
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="grub" />
+        <package name="efibootmgr" />
+        <package name="mkinitcpio" />
+        <package name="lvm2" />
+        <package name="xfsprogs" />
+        <package name="dosfstools" />
+        <package name="parted" />
+        <package name="gptfdisk" />
+        <package name="linux" />
+        <package name="linux-firmware-intel" />
+        <package name="linux-firmware-whence" />
+        <package name="intel-ucode" />
+        <package name="amd-ucode" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Core System, Init & VM Guest Integration                    -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="base" />
+        <package name="dbus" />
+        <package name="sudo" />
+        <package name="tzdata" />
+        <package name="qemu-guest-agent" />
+        <package name="open-vm-tools" />
+        <package name="hyperv" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="networkmanager" />
+        <package name="iproute2" />
+        <package name="iputils" />
+        <package name="bind" />
+        <package name="traceroute" />
+        <package name="openbsd-netcat" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+        <package name="wpa_supplicant" />
+        <package name="wireless-regdb" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Standard System Utilities                                   -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="file" />
+        <package name="gettext" />
+        <package name="less" />
+        <package name="lsof" />
+        <package name="mailcap" />
+        <package name="nano" />
+        <package name="ncurses" />
+        <package name="pciutils" />
+        <package name="perl" />
+        <package name="python" />
+        <package name="vim" />
+        <package name="xz" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Environment & Wayland                               -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="xorg-xinit" />
+        <package name="xorg-server" />
+        <package name="xf86-input-libinput" />
+        <package name="xf86-video-fbdev" />
+        <package name="openbox" />
+        <package name="tint2" />
+        <package name="xorg-setxkbmap" />
+        <package name="xorg-xkbcomp" />
+        <package name="weston" />
+        <package name="dmenu" />
+        <package name="gnome-themes-extra" />
+        <package name="adwaita-icon-theme" />
+        <package name="freerdp" />
+        <package name="xscreensaver" />
+        <package name="ttf-liberation" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Applications & File Management                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="chromium" />
+        <package name="thunar" />
+        <package name="gvfs" />
+        <package name="gvfs-smb" />
+        <package name="gvfs-mtp" />
+        <package name="xfce4-terminal" />
+        <package name="xfce4-taskmanager" />
+        <package name="mousepad" />
+        <package name="xarchiver" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Intel GPU, Vulkan & Media Acceleration                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="vulkan-intel" />
+        <package name="mesa" />
+        <package name="intel-media-driver" />
+        <package name="vulkan-tools" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Audio (PipeWire + PulseAudio Compatibility)                 -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="pipewire" />
+        <package name="pipewire-audio" />
+        <package name="pipewire-pulse" />
+        <package name="wireplumber" />
+        <package name="pavucontrol" />
+        <package name="alsa-utils" />
+        <package name="sof-firmware" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Virtualization & KVM                                        -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="libvirt" />
+        <package name="virt-manager" />
+        <package name="dnsmasq" />
+        <package name="qemu-system-x86" />
+        <package name="qemu-img" />
+        <package name="virt-install" />
+        <package name="edk2-ovmf" />
+        <package name="spice-gtk" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Additional CLI & System Tools                               -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="cronie" />
+        <package name="git" />
+        <package name="rsync" />
+        <package name="acl" />
+        <package name="tree" />
+        <package name="mc" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
+    <packages type="bootstrap">
+        <package name="filesystem" />
+        <package name="pacman" />
+        <package name="archlinux-keyring" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
+    <users>
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
+        <user
+            id="10001"
+            home="/home/admin"
+            name="admin"
+            password="admin"
+            pwdformat="plain"
+            groups="admin:10001,wheel,users,libvirt,kvm,input,audio,video,render"
+            shell="/bin/bash"
+        />
+    </users>
+
+</image>
