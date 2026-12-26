@@ -1,0 +1,9 @@
+mode:           blank
+timeout:        0:03:00
+cycle:          0:03:00
+lock:           False
+lockTimeout:    0:00:00
+passwdTimeout:  0:00:30
+
+dpmsEnabled:    True
+dpmsQuickOff:   True

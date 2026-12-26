@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<image schemaversion="7.4" name="alma">
+    <description type="system">
+        <author>Admin</author>
+        <contact>admin@example.com</contact>
+        <specification
+        >AlmaLinux 9 Desktop / VM Host Image on XFS</specification>
+    </description>
+
+    <!-- ============================================================ -->
+    <!--  Preferences                                                 -->
+    <!-- ============================================================ -->
+    <preferences>
+        <type
+            image="oem"
+            format="qcow2"
+            gpt_hybrid_mbr="true"
+            firmware="efi"
+            efipartsize="128"
+            eficsm="true"
+            filesystem="xfs"
+            initrd_system="dracut"
+            kernelcmdline="selinux=0 console=tty0 console=ttyS0,115200n8"
+        >
+            <bootloader
+                name="grub2"
+                input_console="console serial"
+                output_console="console serial"
+                serial_line="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+            />
+            <size unit="G">4</size>
+            <oemconfig>
+                <oem-resize>false</oem-resize>
+            </oemconfig>
+        </type>
+        <version>9-xfs-desktop</version>
+        <packagemanager>dnf</packagemanager>
+        <rpm-excludedocs>true</rpm-excludedocs>
+        <rpm-check-signatures>false</rpm-check-signatures>
+    </preferences>
+
+    <!-- ============================================================ -->
+    <!--  Repositories (BaseOS, AppStream, CRB & EPEL)                -->
+    <!-- ============================================================ -->
+    <repository alias="baseos" type="rpm-md" use_for_bootstrap="true">
+        <source
+            path="https://repo.almalinux.org/almalinux/9/BaseOS/$basearch/os/"
+        />
+    </repository>
+    <repository alias="appstream" type="rpm-md" use_for_bootstrap="true">
+        <source
+            path="https://repo.almalinux.org/almalinux/9/AppStream/$basearch/os/"
+        />
+    </repository>
+    <repository alias="crb" type="rpm-md">
+        <source
+            path="https://repo.almalinux.org/almalinux/9/CRB/$basearch/os/"
+        />
+    </repository>
+    <repository alias="epel" type="rpm-md">
+        <source
+            path="https://dl.fedoraproject.org/pub/epel/9/Everything/$basearch/"
+        />
+    </repository>
+
+    <!-- ============================================================ -->
+    <!--  Bootloader, Kernel & Storage                                -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="kernel" />
+        <package name="grub2-pc" />
+        <package name="grub2-pc-modules" />
+        <package name="grub2-efi-x64" />
+        <package name="grub2-efi-x64-modules" />
+        <package name="grub2-tools" />
+        <package name="shim-x64" />
+        <package name="efibootmgr" />
+        <package name="dracut" />
+        <package name="dracut-config-generic" />
+        <package name="lvm2" />
+        <package name="xfsprogs" />
+        <package name="dosfstools" />
+        <package name="parted" />
+        <package name="gdisk" />
+        <package name="microcode_ctl" />
+        <package name="linux-firmware" />
+        <package name="alsa-sof-firmware" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Core System, Init & Cloud Integration                       -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="almalinux-release" />
+        <package name="epel-release" />
+        <package name="systemd-udev" />
+        <package name="dbus" />
+        <package name="dbus-x11" />
+        <package name="chrony" />
+        <package name="sudo" />
+        <package name="tzdata" />
+        <package name="glibc-langpack-en" />
+        <package name="qemu-guest-agent" />
+        <package name="open-vm-tools" />
+        <package name="hyperv-daemons" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  SSH Server & Client                                         -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="openssh-server" />
+        <package name="openssh-clients" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Networking & DNS                                            -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="NetworkManager" />
+        <package name="NetworkManager-wifi" />
+        <package name="wpa_supplicant" />
+        <package name="wireless-regdb" />
+        <package name="dhcp-client" />
+        <package name="iproute" />
+        <package name="iputils" />
+        <package name="bind-utils" />
+        <package name="traceroute" />
+        <package name="nmap-ncat" />
+        <package name="curl" />
+        <package name="wget" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Standard System Utilities                                   -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="bash-completion" />
+        <package name="bzip2" />
+        <package name="file" />
+        <package name="gettext" />
+        <package name="groff-base" />
+        <package name="less" />
+        <package name="lsof" />
+        <package name="man-db" />
+        <package name="man-pages" />
+        <package name="nano" />
+        <package name="ncurses" />
+        <package name="pciutils" />
+        <package name="perl-interpreter" />
+        <package name="python3" />
+        <package name="vim-enhanced" />
+        <package name="words" />
+        <package name="xz" />
+        <package name="zstd" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Environment, RDP & Wayland                          -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="xorg-x11-xinit" />
+        <package name="xorg-x11-server-Xorg" />
+        <package name="xorg-x11-drv-libinput" />
+        <package name="xorg-x11-drv-fbdev" />
+        <package name="openbox" />
+        <package name="tint2" />
+        <package name="setxkbmap" />
+        <package name="xkbcomp" />
+        <package name="weston" />
+        <package name="xrdp" />
+        <package name="xorgxrdp" />
+        <package name="dmenu" />
+        <package name="gnome-themes-extra" />
+        <package name="adwaita-icon-theme" />
+        <package name="freerdp" />
+        <package name="xscreensaver" />
+        <package name="liberation-fonts" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Desktop Applications & File Management                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="chromium" />
+        <package name="thunar" />
+        <package name="gvfs" />
+        <package name="gvfs-client" />
+        <package name="gvfs-fuse" />
+        <package name="xfce4-terminal" />
+        <package name="xfce4-taskmanager" />
+        <package name="mousepad" />
+        <package name="xarchiver" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Intel GPU, Vulkan & Media Acceleration                      -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="mesa-vulkan-drivers" />
+        <package name="mesa-dri-drivers" />
+        <package name="vulkan-tools" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Audio (PipeWire + PulseAudio Compatibility)                 -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="pipewire" />
+        <package name="pipewire-pulseaudio" />
+        <package name="wireplumber" />
+        <package name="pavucontrol" />
+        <package name="alsa-utils" />
+        <package name="alsa-sof-firmware" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Virtualization & KVM                                        -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="libvirt" />
+        <package name="libvirt-client" />
+        <package name="virt-manager" />
+        <package name="virt-install" />
+        <package name="dnsmasq" />
+        <package name="qemu-kvm" />
+        <package name="qemu-img" />
+        <package name="edk2-ovmf" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Additional CLI & System Tools                               -->
+    <!-- ============================================================ -->
+    <packages type="image">
+        <package name="cronie" />
+        <package name="git" />
+        <package name="rsync" />
+        <package name="acl" />
+        <package name="tree" />
+        <package name="mc" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Minimal Bootstrap Packages                                  -->
+    <!-- ============================================================ -->
+    <packages type="bootstrap">
+        <package name="filesystem" />
+        <package name="almalinux-release" />
+        <package name="dnf" />
+        <package name="rpm" />
+        <package name="ca-certificates" />
+    </packages>
+
+    <!-- ============================================================ -->
+    <!--  Users                                                       -->
+    <!-- ============================================================ -->
+    <users>
+        <user
+            home="/root"
+            name="root"
+            password="root"
+            pwdformat="plain"
+            shell="/bin/bash"
+        />
+        <user
+            id="10001"
+            home="/home/admin"
+            name="admin"
+            password="admin"
+            pwdformat="plain"
+            groups="admin:10001,wheel,users,libvirt,kvm,input,audio,video,render"
+            shell="/bin/bash"
+        />
+    </users>
+
+</image>

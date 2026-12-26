@@ -205,14 +205,15 @@
     <!--  Virtualization & KVM                                        -->
     <!-- ============================================================ -->
     <packages type="image">
-        <package name="libvirt" />
+        <package name="libvirt-daemon-kvm" />
+        <package name="libvirt-daemon-config-network" />
+        <package name="libvirt-client" />
         <package name="virt-manager" />
-        <package name="dnsmasq" />
-        <package name="qemu-system-x86" />
-        <package name="qemu-img" />
         <package name="virt-install" />
+        <package name="dnsmasq" />
+        <package name="qemu-kvm" />
+        <package name="qemu-img" />
         <package name="edk2-ovmf" />
-        <package name="spice-gtk" />
     </packages>
 
     <!-- ============================================================ -->

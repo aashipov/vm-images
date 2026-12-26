@@ -1,0 +1,43 @@
+services:
+  build:
+    image: aashipov/vm-images:kiwi-ng-alma9
+    privileged: true
+    volumes:
+      - /dev:/dev
+      - .:/work
+      - ./../../../../kiwi-ng-cache/alma9:/var/cache/kiwi
+    command: |
+      sh -c '
+        set -e
+        rm -rf /work/out
+        kiwi-ng --debug --type=oem system build --description=/work/src --target-dir=/work/out
+      '
+
+  compress-image:
+    image: aashipov/vm-images:kiwi-ng-alma9
+    depends_on:
+      build:
+        condition: service_completed_successfully
+    volumes:
+      - .:/work
+    command: |
+      sh -c '
+        set -ex
+        cd /work/out
+
+        qemu-img convert -O qcow2 -c -o compression_type=zstd alma.x86_64-9-xfs-desktop.raw alma.x86_64-9-xfs-desktop-zstd.qcow2
+
+        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic alma.x86_64-9-xfs-desktop.raw alma.x86_64-9-xfs-desktop.vmdk
+
+        qemu-img convert -f raw -O vhdx -S 4k -o subformat=dynamic alma.x86_64-9-xfs-desktop.raw alma.x86_64-9-xfs-desktop.vhdx
+        zstd -T0 -9 alma.x86_64-9-xfs-desktop.vhdx -o alma.x86_64-9-xfs-desktop.vhdx.zst
+
+        cp /work/template.ovf ./
+        tar --format=ustar -cvf alma.x86_64-9-xfs-desktop.ova template.ovf alma.x86_64-9-xfs-desktop.vmdk
+
+        for img in *-zstd.qcow2 *.ova *.zst
+        do
+          [ -e "$$img" ] || continue;
+          sha256sum "$$img" > "$$img.sha256sum.txt";
+        done
+      '

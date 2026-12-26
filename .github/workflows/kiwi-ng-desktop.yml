@@ -1,5 +1,5 @@
 name: kiwi-ng-desktop
-run-name: "desktop ${{ inputs.distro }} ${{ inputs.suite }}"
+run-name: "desktop ${{ inputs.distro }} "
 
 on:
   workflow_dispatch:
@@ -7,20 +7,13 @@ on:
       distro:
         description: "distro"
         required: true
-        default: "arch"
+        default: "alma9"
         type: choice
         options:
-          - "debian"
-          - "arch"
-      suite:
-        description: "suite"
-        required: true
-        default: "rolling"
-        type: choice
-        options:
-          - "rolling"
-          - "12"
-          - "13"
+          - "alma9"
+          - "archrolling"
+          - "debian12"
+          - "debian13"
 
 jobs:
   build:
@@ -39,13 +32,13 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml ${{ inputs.distro }}${{ inputs.suite }}
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml ${{ inputs.distro }}
 
       - name: getxkblayout
         run: |
-          mkdir -p ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
+          mkdir -p ./kiwi-ng/${{ inputs.distro }}/xfs/desktop/src/root/usr/local/bin/
           curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
-          tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop/src/root/usr/local/bin/
+          tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/${{ inputs.distro }}/xfs/desktop/src/root/usr/local/bin/
 
       - name: Download xrdp with xorgxrdp for Arch
         if: inputs.distro == 'arch'
@@ -56,10 +49,10 @@ jobs:
           curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
 
       - name: build
-        working-directory: kiwi-ng/${{ inputs.distro }}${{ inputs.suite }}/xfs/desktop
+        working-directory: kiwi-ng/${{ inputs.distro }}/xfs/desktop
         run: docker compose up --build
 
       - name: Create Release and Upload Assets
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*zstd.qcow2*' -o -name '*.ova*' -o -name '*vhdx.zst*' \) -exec gh release create "desktop-${{ inputs.distro }}-${{ inputs.suite }}-$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +
+        run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*zstd.qcow2*' -o -name '*.ova*' -o -name '*vhdx.zst*' \) -exec gh release create "desktop-${{ inputs.distro }}--$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +

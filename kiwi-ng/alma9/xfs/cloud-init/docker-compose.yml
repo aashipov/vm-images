@@ -1,6 +1,6 @@
 services:
   kiwi-build:
-    image: aashipov/vm-images:kiwi-ng-fedora34
+    image: aashipov/vm-images:kiwi-ng-alma9
     privileged: true
     volumes:
       - /dev:/dev
@@ -14,7 +14,7 @@ services:
       '
 
   compress-image:
-    image: aashipov/vm-images:kiwi-ng-fedora34
+    image: aashipov/vm-images:kiwi-ng-alma9
     depends_on:
       kiwi-build:
         condition: service_completed_successfully

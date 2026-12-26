@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml archrolling debian12 debian13 fedora34 artix
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml archrolling debian12 debian13 alma9 artix
 
       - name: Arch
         working-directory: kiwi-ng/archrolling/xfs/cloud-init
