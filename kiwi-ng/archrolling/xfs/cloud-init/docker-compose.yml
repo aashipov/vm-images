@@ -1,6 +1,6 @@
 services:
   build:
-    image: aashipov/vm-images:kiwi-ng-arch
+    image: aashipov/vm-images:kiwi-ng-archrolling
     privileged: true
     volumes:
       - /dev:/dev
@@ -14,7 +14,7 @@ services:
       '
 
   compress-image:
-    image: aashipov/vm-images:kiwi-ng-arch
+    image: aashipov/vm-images:kiwi-ng-archrolling
     depends_on:
       build:
         condition: service_completed_successfully
