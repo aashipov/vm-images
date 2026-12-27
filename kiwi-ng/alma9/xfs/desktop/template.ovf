@@ -35,9 +35,9 @@
     <Info>A virtual machine</Info>
     <Name>alma-9-desktop</Name>
 
-    <!-- alma 9 (64-bit) identifier supported natively in ESXi 7.0 -->
-    <OperatingSystemSection ovf:id="96" vmw:osType="alma9_64Guest">
-      <Info>alma GNU/Linux 9 (64-bit)</Info>
+    <!-- Debian 9 (64-bit) identifier supported natively in ESXi 7.0 -->
+    <OperatingSystemSection ovf:id="96" vmw:osType="debian9_64Guest">
+      <Info>Debian GNU/Linux 9 (64-bit)</Info>
     </OperatingSystemSection>
 
     <VirtualHardwareSection>

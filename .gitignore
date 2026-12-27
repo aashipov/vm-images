@@ -2,6 +2,7 @@
 *.raw
 *.tar.gz
 *.pkg.tar.zst
+*.rpm
 
 kiwi-ng-cache/
 
@@ -27,3 +28,4 @@ kiwi-ng/debian12/xfs/desktop/out/
 kiwi-ng/debian13/xfs/desktop/out/
 kiwi-ng/archrolling/xfs/desktop/out/
 kiwi-ng/alma9/xfs/desktop/out/
+kiwi-ng/alma8/xfs/desktop/out/

@@ -128,11 +128,12 @@ Download keyboard layout indicator
 
 ```sh
 curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
-mkdir -p ./kiwi-ng/debian{12,13}/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/
+mkdir -p ./kiwi-ng/debian{12,13}/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma8/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian13/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/
+tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/alma8/xfs/desktop/src/root/usr/local/bin/
 ```
 
 #### Debian 12
@@ -170,6 +171,20 @@ curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-
 
 ```sh
 cd kiwi-ng/archrolling/xfs/desktop
+sudo rm -rf ./out/
+docker compose up --remove-orphans
+```
+
+#### Alma8
+
+```sh
+mkdir -p kiwi-ng/alma8/xfs/desktop/src/root/tmp/
+cd kiwi-ng/alma8/xfs/desktop/src/root/tmp/
+curl -LO https://github.com/aashipov/vm-images/releases/download/store/tint2-17.0.2-4.el8.x86_64.rpm
+```
+
+```sh
+cd kiwi-ng/alma8/xfs/desktop
 sudo rm -rf ./out/
 docker compose up --remove-orphans
 ```

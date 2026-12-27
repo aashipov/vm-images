@@ -19,6 +19,12 @@ services:
       context: build-env/kiwi-ng/debian
       dockerfile: debian13.Dockerfile
 
+  alma8:
+    image: aashipov/vm-images:kiwi-ng-alma8
+    build:
+      context: build-env/kiwi-ng/fedora
+      dockerfile: fedora28.Dockerfile
+
   alma9:
     image: aashipov/vm-images:kiwi-ng-alma9
     build:

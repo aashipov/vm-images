@@ -7,9 +7,10 @@ on:
       distro:
         description: "distro"
         required: true
-        default: "alma9"
+        default: "alma8"
         type: choice
         options:
+          - "alma8"
           - "alma9"
           - "archrolling"
           - "debian12"
@@ -48,11 +49,25 @@ jobs:
           curl -LO https://github.com/aashipov/vm-images/releases/download/store/xrdp-0.10.7-1-x86_64.pkg.tar.zst
           curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
 
+      - name: Download tint2 for Alma8
+        if: inputs.distro == 'alma8'
+        run: |
+          mkdir -p kiwi-ng/alma8/xfs/desktop/src/root/tmp/
+          cd kiwi-ng/alma8/xfs/desktop/src/root/tmp/
+          curl -LO https://github.com/aashipov/vm-images/releases/download/store/tint2-17.0.2-4.el8.x86_64.rpm
+
       - name: build
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/desktop
         run: docker compose up --build
 
       - name: Create Release and Upload Assets
+        if: inputs.distro != 'alma8'
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*zstd.qcow2*' -o -name '*.ova*' -o -name '*vhdx.zst*' \) -exec gh release create "desktop-${{ inputs.distro }}--$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +
+
+      - name: Create Release and Upload Assets
+        if: inputs.distro == 'alma8'
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*qcow2*' -o -name '*.ova*' -o -name '*vhdx.zst*' \) -exec gh release create "desktop-${{ inputs.distro }}--$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +
