@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<image schemaversion="7.4" name="debian">
+<image schemaversion="8.5" name="debian">
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
@@ -40,7 +40,6 @@
         type="apt-deb"
         distribution="bookworm"
         components="main non-free-firmware"
-        use_for_bootstrap="true"
     >
         <source path="https://deb.debian.org/debian">
             <signing
@@ -52,7 +51,6 @@
         type="apt-deb"
         distribution="bookworm-updates"
         components="main non-free-firmware"
-        use_for_bootstrap="true"
     >
         <source path="https://deb.debian.org/debian">
             <signing
@@ -64,7 +62,6 @@
         type="apt-deb"
         distribution="bookworm-security"
         components="main non-free-firmware"
-        use_for_bootstrap="true"
     >
         <source path="https://security.debian.org/debian-security">
             <signing
