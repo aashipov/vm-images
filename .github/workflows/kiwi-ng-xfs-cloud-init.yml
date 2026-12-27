@@ -1,7 +1,20 @@
 name: kiwi-ng-xfs-cloud-init
+run-name: "cloud-init ${{ inputs.distro }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      distro:
+        description: "distro"
+        required: true
+        default: "alma9"
+        type: choice
+        options:
+          - "alma9"
+          - "archrolling"
+          - artix
+          - "debian12"
+          - "debian13"
 
 jobs:
   build:
@@ -20,31 +33,26 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml archrolling debian12 debian13 alma9 artix
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml ${{ inputs.distro }}
 
-      - name: Arch
-        working-directory: kiwi-ng/archrolling/xfs/cloud-init
+      - name: Build regular kernel
+        if: ${{ inputs.distro == 'archrolling' || inputs.distro == 'artix' || inputs.distro == 'alma9' }}
+        working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: docker compose up
 
       - name: Debian 12
-        working-directory: kiwi-ng/debian12/xfs/cloud-init
+        if: inputs.distro == 'debian12'
+        working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: |
           docker compose up
           PROFILE=bookworm-cloud docker compose up
 
       - name: Debian 13
-        working-directory: kiwi-ng/debian13/xfs/cloud-init
+        if: inputs.distro == 'debian13'
+        working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: |
           docker compose up
           PROFILE=trixie-cloud docker compose up
-
-      - name: Alma9
-        working-directory: kiwi-ng/alma9/xfs/cloud-init
-        run: docker compose up
-
-      - name: Artix
-        working-directory: kiwi-ng/artix/xfs/base
-        run: docker compose up
 
       - name: Create Release and Upload Assets
         env:

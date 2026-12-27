@@ -1,5 +1,5 @@
 name: kiwi-ng-desktop
-run-name: "desktop ${{ inputs.distro }} "
+run-name: "desktop ${{ inputs.distro }}"
 
 on:
   workflow_dispatch:
