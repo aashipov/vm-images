@@ -12,7 +12,7 @@ on:
         options:
           - "alma9"
           - "archrolling"
-          - artix
+          - artixrolling
           - "debian12"
           - "debian13"
 
@@ -40,8 +40,8 @@ jobs:
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: docker compose up
 
-      - name: Build Artix base
-        if: ${{ inputs.distro == 'artix' }}
+      - name: Build artixrolling base
+        if: ${{ inputs.distro == 'artixrolling' }}
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/base
         run: docker compose up
 
@@ -60,13 +60,13 @@ jobs:
           PROFILE=trixie-cloud docker compose up
 
       - name: Create Release and Upload Assets
-        if: ${{ inputs.distro != 'artix' }}
+        if: ${{ inputs.distro != 'artixrolling' }}
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*zstd.qcow2*' \) -exec gh release create "cloud-init-${{ inputs.distro }}-xfs-$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +
 
-      - name: Create Release and Upload Assets Artix
-        if: ${{ inputs.distro == 'artix' }}
+      - name: Create Release and Upload Assets artixrolling
+        if: ${{ inputs.distro == 'artixrolling' }}
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: sudo GH_TOKEN="$GH_TOKEN" find . -type f \( -name '*zstd.qcow2*' \) -exec gh release create "base-${{ inputs.distro }}-xfs-$(date -u +%Y-%m-%dT%H-%M)" --repo aashipov/vm-images --latest=false {} +

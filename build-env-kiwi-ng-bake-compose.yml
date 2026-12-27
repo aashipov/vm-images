@@ -37,7 +37,7 @@ services:
       context: build-env/kiwi-ng/redos
       dockerfile: redos8.Dockerfile
 
-  artix:
+  artixrolling:
     image: aashipov/vm-images:kiwi-ng-artix
     build:
       context: build-env/kiwi-ng/artix

@@ -108,10 +108,10 @@ cd kiwi-ng/redos8/xfs/cloud-init
 docker compose up --remove-orphans
 ```
 
-#### Artix
+#### artixrolling
 
 ```sh
-cd kiwi-ng/artix/xfs/base
+cd kiwi-ng/artixrolling/xfs/base
 docker compose up --remove-orphans
 ```
 
