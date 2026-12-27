@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<image schemaversion="7.4" name="alma">
+<image schemaversion="8.5" name="alma">
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
@@ -34,7 +34,7 @@
             </oemconfig>
         </type>
         <version>9-xfs-desktop</version>
-        <packagemanager>dnf</packagemanager>
+        <packagemanager>dnf4</packagemanager>
         <rpm-excludedocs>true</rpm-excludedocs>
         <rpm-check-signatures>false</rpm-check-signatures>
     </preferences>
@@ -42,12 +42,12 @@
     <!-- ============================================================ -->
     <!--  Repositories (BaseOS, AppStream, CRB & EPEL)                -->
     <!-- ============================================================ -->
-    <repository alias="baseos" type="rpm-md" use_for_bootstrap="true">
+    <repository alias="baseos" type="rpm-md">
         <source
             path="https://repo.almalinux.org/almalinux/9/BaseOS/$basearch/os/"
         />
     </repository>
-    <repository alias="appstream" type="rpm-md" use_for_bootstrap="true">
+    <repository alias="appstream" type="rpm-md">
         <source
             path="https://repo.almalinux.org/almalinux/9/AppStream/$basearch/os/"
         />

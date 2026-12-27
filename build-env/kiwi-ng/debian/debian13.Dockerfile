@@ -31,6 +31,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zstd \
     zip \
     7zip \
+    jing \
     && python3 -m venv /opt/kiwi \
     && /opt/kiwi/bin/pip install --no-cache-dir 'kiwi==11.1.31' \
     && ln -s /opt/kiwi/bin/kiwi-ng /usr/local/bin/kiwi-ng \

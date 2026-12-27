@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<image schemaversion="7.4" name="arch">
+<image schemaversion="8.5" name="arch">
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
@@ -36,32 +36,32 @@
     <!-- ============================================================ -->
     <!--  Repositories                                                -->
     <!-- ============================================================ -->
-    <repository alias="core" use_for_bootstrap="true">
+    <repository alias="core">
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
-    <repository alias="extra" use_for_bootstrap="true">
+    <repository alias="extra">
         <source path="https://fastly.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
-    <repository alias="core" use_for_bootstrap="true">
+    <repository alias="core">
         <source path="https://geo.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
-    <repository alias="extra" use_for_bootstrap="true">
+    <repository alias="extra">
         <source path="https://geo.mirror.pkgbuild.com/$repo/os/$arch" />
     </repository>
-    <repository alias="core" use_for_bootstrap="true">
+    <repository alias="core">
         <source
             path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
         />
     </repository>
-    <repository alias="extra" use_for_bootstrap="true">
+    <repository alias="extra">
         <source
             path="https://ftpmirror.infania.net/mirror/archlinux/$repo/os/$arch"
         />
     </repository>
-    <repository alias="core" use_for_bootstrap="true">
+    <repository alias="core">
         <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
     </repository>
-    <repository alias="extra" use_for_bootstrap="true">
+    <repository alias="extra">
         <source path="https://mirror.rackspace.com/archlinux/$repo/os/$arch" />
     </repository>
 
@@ -205,14 +205,13 @@
     <!--  Virtualization & KVM                                        -->
     <!-- ============================================================ -->
     <packages type="image">
-        <package name="libvirt-daemon-kvm" />
-        <package name="libvirt-daemon-config-network" />
-        <package name="libvirt-client" />
+        <package name="libvirt" />
+        <package name="qemu-base" />
+        <package name="qemu-img" />
         <package name="virt-manager" />
         <package name="virt-install" />
         <package name="dnsmasq" />
-        <package name="qemu-kvm" />
-        <package name="qemu-img" />
+        <package name="iptables-nft" />
         <package name="edk2-ovmf" />
     </packages>
 
