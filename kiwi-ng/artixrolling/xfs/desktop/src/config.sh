@@ -8,6 +8,7 @@ set -ex
 # Initialize pacman keyring for first-boot package installs
 pacman-key --init
 pacman-key --populate artix
+pacman-key --populate archlinux
 
 # Timezone
 ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
