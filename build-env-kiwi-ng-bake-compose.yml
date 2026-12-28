@@ -38,7 +38,7 @@ services:
       dockerfile: redos8.Dockerfile
 
   artixrolling:
-    image: aashipov/vm-images:kiwi-ng-artix
+    image: aashipov/vm-images:kiwi-ng-artixrolling
     build:
       context: build-env/kiwi-ng/artix
       dockerfile: Dockerfile

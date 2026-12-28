@@ -50,6 +50,59 @@
             path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
         />
     </repository>
+    <repository alias="galaxy">
+        <source
+            path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+
+    <repository alias="system">
+        <source
+            path="https://mirror.clarkson.edu/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="world">
+        <source
+            path="https://mirror.clarkson.edu/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="galaxy">
+        <source
+            path="https://mirror.clarkson.edu/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+
+    <repository alias="system">
+        <source
+            path="https://mirror.netcologne.de/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="world">
+        <source
+            path="https://mirror.netcologne.de/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="galaxy">
+        <source
+            path="https://mirror.netcologne.de/artix-linux/repos/$repo/os/$arch"
+        />
+    </repository>
+
+    <repository alias="system">
+        <source
+            path="https://mirrors.tuna.tsinghua.edu.cn/artixlinux/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="world">
+        <source
+            path="https://mirrors.tuna.tsinghua.edu.cn/artixlinux/$repo/os/$arch"
+        />
+    </repository>
+    <repository alias="galaxy">
+        <source
+            path="https://mirrors.tuna.tsinghua.edu.cn/artixlinux/$repo/os/$arch"
+        />
+    </repository>
 
     <!-- ============================================================ -->
     <!--  Bootloader, Kernel & Storage                                -->
@@ -76,8 +129,6 @@
         <package name="sudo" />
         <package name="qemu-guest-agent" />
         <package name="qemu-guest-agent-openrc" />
-        <!--package name="open-vm-tools" />
-        <package name="open-vm-tools-openrc" /-->
     </packages>
 
     <!-- ============================================================ -->

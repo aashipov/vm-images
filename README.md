@@ -123,12 +123,13 @@ Download keyboard layout indicator
 
 ```sh
 curl -LO https://github.com/aashipov/getxkblayout-c/releases/latest/download/getxkblayout.tar.gz
-mkdir -p ./kiwi-ng/debian{12,13}/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma8/xfs/desktop/src/root/usr/local/bin/
+mkdir -p ./kiwi-ng/debian{12,13}/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/alma8/xfs/desktop/src/root/usr/local/bin/ ./kiwi-ng/artixrolling/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian12/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/debian13/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/archrolling/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/alma9/xfs/desktop/src/root/usr/local/bin/
 tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/alma8/xfs/desktop/src/root/usr/local/bin/
+tar -xzvf getxkblayout.tar.gz -C ./kiwi-ng/artixrolling/xfs/desktop/src/root/usr/local/bin/
 ```
 
 #### Debian 12
@@ -166,6 +167,23 @@ curl -LO https://github.com/aashipov/packages/releases/download/archrolling-xrdp
 
 ```sh
 cd kiwi-ng/archrolling/xfs/desktop
+sudo rm -rf ./out/
+docker compose up --remove-orphans
+```
+
+#### Artix Rolling
+
+Download xrdp and xorgxrdp
+
+```sh
+mkdir -p kiwi-ng/artixrolling/xfs/desktop/src/root/tmp/
+cd kiwi-ng/artixrolling/xfs/desktop/src/root/tmp/
+curl -LO https://github.com/aashipov/packages/releases/download/artixrolling-xrdpxorgxrdp-2026-12-28T15-10/xrdp-0.10.7-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/aashipov/packages/releases/download/artixrolling-xrdpxorgxrdp-2026-12-28T15-10/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
+```
+
+```sh
+cd kiwi-ng/artixrolling/xfs/desktop
 sudo rm -rf ./out/
 docker compose up --remove-orphans
 ```

@@ -25,6 +25,7 @@ RUN --mount=type=bind,from=mirrors,source=mirrorlist,target=/etc/pacman.d/mirror
     curl \
     xz \
     zstd \
+    libseccomp \
     && python -m venv /opt/kiwi \
     && /opt/kiwi/bin/pip install --no-cache-dir 'kiwi==11.1.31' \
     && ln -s /opt/kiwi/bin/kiwi-ng /usr/local/bin/kiwi-ng \
