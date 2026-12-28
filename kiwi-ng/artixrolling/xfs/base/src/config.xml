@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<image schemaversion="7.4" name="artix">
+<image schemaversion="8.5" name="artix">
     <description type="system">
         <author>Admin</author>
         <contact>admin@example.com</contact>
@@ -40,12 +40,12 @@
     <!-- ============================================================ -->
     <!--  Repositories                                                -->
     <!-- ============================================================ -->
-    <repository alias="system" use_for_bootstrap="true">
+    <repository alias="system">
         <source
             path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
         />
     </repository>
-    <repository alias="world" use_for_bootstrap="true">
+    <repository alias="world">
         <source
             path="https://mirrors.dotsrc.org/artix-linux/repos/$repo/os/$arch"
         />

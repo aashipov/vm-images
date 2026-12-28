@@ -9,8 +9,8 @@ services:
     command: |
       sh -c '
         set -e
-        rm -rf /work/out-${PROFILE:-bookworm}
-        kiwi-ng --profile=${PROFILE:-bookworm} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-bookworm}
+        rm -rf /work/out-${PROFILE:-12}
+        kiwi-ng --profile=${PROFILE:-12} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-12}
       '
 
   compress-image:
@@ -23,11 +23,11 @@ services:
     command: |
       sh -c '
         set -ex
-        cd /work/out-${PROFILE:-bookworm}
+        cd /work/out-${PROFILE:-12}
 
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          "debian.x86_64-${PROFILE:-bookworm}-xfs-cloud-init.raw" \
-          "debian.x86_64-${PROFILE:-bookworm}-xfs-cloud-init-zstd.qcow2"
+          debian.x86_64-${PROFILE:-12}-xfs-cloud-init.raw \
+          debian.x86_64-${PROFILE:-12}-xfs-cloud-init-zstd.qcow2
 
         for img in *.qcow2
         do

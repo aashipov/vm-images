@@ -9,8 +9,8 @@ services:
     command: |
       sh -c '
         set -e
-        rm -rf /work/out-${PROFILE:-trixie}
-        kiwi-ng --profile=${PROFILE:-trixie} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-trixie}
+        rm -rf /work/out-${PROFILE:-13}
+        kiwi-ng --profile=${PROFILE:-13} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-13}
       '
 
   compress-image:
@@ -23,11 +23,11 @@ services:
     command: |
       sh -c '
         set -ex
-        cd /work/out-${PROFILE:-trixie}
+        cd /work/out-${PROFILE:-13}
 
         qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          "debian.x86_64-${PROFILE:-trixie}-xfs-cloud-init.raw" \
-          "debian.x86_64-${PROFILE:-trixie}-xfs-cloud-init-zstd.qcow2"
+          debian.x86_64-${PROFILE:-13}-xfs-cloud-init.raw \
+          debian.x86_64-${PROFILE:-13}-xfs-cloud-init-zstd.qcow2
 
         for img in *.qcow2
         do

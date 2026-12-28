@@ -4,6 +4,8 @@
 
 RedHat, Inc advise [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) (which is faster and can only grow, `ext4` can also shrink).
 
+`cloud` kernel presents major limitations (e.g., modules missing for L2TP VPN)
+
 ## Requirements
 
 Linux host: `docker` with `buildx` and `compose`, `qemu-desktop`, `virt-manager` (or per-distro VMs)
@@ -83,7 +85,7 @@ docker compose up --remove-orphans
 ```sh
 cd kiwi-ng/debian12/xfs/cloud-init
 docker compose up --remove-orphans
-PROFILE=bookworm-cloud docker compose up --remove-orphans
+PROFILE=12-cloud docker compose up --remove-orphans
 ```
 
 #### Debian 13 (Trixie)
@@ -91,7 +93,7 @@ PROFILE=bookworm-cloud docker compose up --remove-orphans
 ```sh
 cd kiwi-ng/debian13/xfs/cloud-init
 docker compose up --remove-orphans
-PROFILE=trixie-cloud docker compose up --remove-orphans
+PROFILE=13-cloud docker compose up --remove-orphans
 ```
 
 #### Alma 9
@@ -101,7 +103,7 @@ cd kiwi-ng/alma9/xfs/cloud-init
 docker compose up --remove-orphans
 ```
 
-#### artixrolling
+#### Artix
 
 ```sh
 cd kiwi-ng/artixrolling/xfs/base

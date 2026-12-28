@@ -4,28 +4,10 @@
 *.pkg.tar.zst
 *.rpm
 
-kiwi-ng-cache/
-
-kiwi-ng/alma9/xfs/cloud-init/out/
-
-kiwi-ng/arch/xfs/cloud-init/out/
-
-kiwi-ng/debian12/xfs/cloud-init/out*
-kiwi-ng/debian13/xfs/cloud-init/out*
-
-kiwi-ng/redos8/xfs/cloud-init/out
-
-kiwi-ng/artix/xfs/base/out
-
-kiwi-ng/debian12/xfs/pritunl/out/
-
 debos/debian12/xfs/cloud-init/.env
 debos/debian13/xfs/cloud-init/.env
 apt-cacher-ng/
 
+kiwi-ng-cache/
+**/out*/
 getxkblayout
-kiwi-ng/debian12/xfs/desktop/out/
-kiwi-ng/debian13/xfs/desktop/out/
-kiwi-ng/archrolling/xfs/desktop/out/
-kiwi-ng/alma9/xfs/desktop/out/
-kiwi-ng/alma8/xfs/desktop/out/
