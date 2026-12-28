@@ -50,14 +50,14 @@ jobs:
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: |
           docker compose up
-          PROFILE=bookworm-cloud docker compose up
+          PROFILE=12-cloud docker compose up
 
       - name: Debian 13
         if: inputs.distro == 'debian13'
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: |
           docker compose up
-          PROFILE=trixie-cloud docker compose up
+          PROFILE=13-cloud docker compose up
 
       - name: Create Release and Upload Assets
         if: ${{ inputs.distro != 'artixrolling' }}
