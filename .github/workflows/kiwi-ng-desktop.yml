@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p kiwi-ng/alma8/xfs/desktop/src/root/tmp/
           cd kiwi-ng/alma8/xfs/desktop/src/root/tmp/
-          curl -LO https://github.com/aashipov/vm-images/releases/download/store/tint2-17.0.2-4.el8.x86_64.rpm
+          curl -LO https://github.com/aashipov/packages/releases/download/alma8-tint2-2026-12-28T02-08/tint2-17.0.2-4.el8.x86_64.rpm
 
       - name: build
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/desktop

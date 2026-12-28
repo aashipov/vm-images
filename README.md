@@ -101,13 +101,6 @@ cd kiwi-ng/alma9/xfs/cloud-init
 docker compose up --remove-orphans
 ```
 
-#### RedOS 8
-
-```sh
-cd kiwi-ng/redos8/xfs/cloud-init
-docker compose up --remove-orphans
-```
-
 #### artixrolling
 
 ```sh
