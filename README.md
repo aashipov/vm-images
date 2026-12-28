@@ -158,8 +158,8 @@ Download xrdp and xorgxrdp
 ```sh
 mkdir -p kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
 cd kiwi-ng/archrolling/xfs/desktop/src/root/tmp/
-curl -LO https://github.com/aashipov/vm-images/releases/download/store/xrdp-0.10.7-1-x86_64.pkg.tar.zst
-curl -LO https://github.com/aashipov/vm-images/releases/download/store/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/aashipov/packages/releases/download/archrolling-xrdpxorgxrdp-2026-12-28T04-25/xrdp-0.10.7-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/aashipov/packages/releases/download/archrolling-xrdpxorgxrdp-2026-12-28T04-25/xorgxrdp-0.10.5-1-x86_64.pkg.tar.zst
 ```
 
 ```sh
@@ -173,7 +173,7 @@ docker compose up --remove-orphans
 ```sh
 mkdir -p kiwi-ng/alma8/xfs/desktop/src/root/tmp/
 cd kiwi-ng/alma8/xfs/desktop/src/root/tmp/
-curl -LO https://github.com/aashipov/vm-images/releases/download/store/tint2-17.0.2-4.el8.x86_64.rpm
+curl -LO https://github.com/aashipov/packages/releases/download/alma8-tint2-2026-12-28T02-08/tint2-17.0.2-4.el8.x86_64.rpm
 ```
 
 ```sh
