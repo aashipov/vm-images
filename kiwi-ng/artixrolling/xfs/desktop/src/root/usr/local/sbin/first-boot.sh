@@ -29,6 +29,20 @@ generate_certificates() {
     rc-service xrdp-sesman restart 2>/dev/null || true
 }
 
+flip_hypervisor() {
+    # Replaced systemd-detect-virt with DMI / hypervisor flag checks
+    VIRT=$(cat /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name 2>/dev/null || echo "unknown")
+
+    case "$VIRT" in
+        *KVM*|*QEMU*|*Bochs*)
+            rc-update add qemu-guest-agent default 2>/dev/null || true
+            rc-service qemu-guest-agent start 2>/dev/null || true
+            ;;
+        *)
+            ;;
+    esac
+}
+
 manage_services() {
     ACTION="$1"
     shift
@@ -102,6 +116,7 @@ clean_up() {
 }
 
 generate_certificates
+flip_hypervisor
 expand_partitions
 adjust_default_network
 clean_up

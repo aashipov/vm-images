@@ -16,7 +16,6 @@ visudo -c
 # Enable core system services
 rc-update add sshd default
 rc-update add NetworkManager default
-rc-update add qemu-guest-agent default
 
 # Force QEMU/KVM storage and XFS filesystem drivers into the initramfs
 sed -i 's/^MODULES=.*/MODULES=(virtio virtio_blk virtio_pci virtio_scsi xfs)/' /etc/mkinitcpio.conf

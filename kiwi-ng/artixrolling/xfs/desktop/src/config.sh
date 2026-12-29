@@ -38,7 +38,6 @@ rc-update add dbus default
 rc-update add sshd default
 rc-update add NetworkManager default
 rc-update add cronie default
-rc-update add qemu-guest-agent default
 rc-update add virtlogd default
 rc-update add libvirtd default
 rc-update add xrdp default
