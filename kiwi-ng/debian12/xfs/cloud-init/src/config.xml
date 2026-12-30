@@ -20,7 +20,6 @@
     <preferences>
         <type
             image="oem"
-            format="qcow2"
             gpt_hybrid_mbr="true"
             firmware="efi"
             efipartsize="128"

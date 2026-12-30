@@ -1,36 +1,16 @@
+name: debian13cloudinit
+
 services:
   build:
     image: aashipov/vm-images:kiwi-ng-debian13
     privileged: true
+    environment:
+      PROFILE: ${PROFILE:-13}
+      FORMATS: qcow2
+      QCOW2_COMP: zstd
     volumes:
       - /dev:/dev
-      - .:/work
+      - ./:/work/
       - ./../../../../kiwi-ng-cache/debian13:/var/cache/kiwi
-    command: |
-      sh -c '
-        set -e
-        rm -rf /work/out-${PROFILE:-13}
-        kiwi-ng --profile=${PROFILE:-13} --type=oem system build --description=/work/src --target-dir=/work/out-${PROFILE:-13}
-      '
-
-  compress-image:
-    image: aashipov/vm-images:kiwi-ng-debian13
-    depends_on:
-      build:
-        condition: service_completed_successfully
-    volumes:
-      - .:/work
-    command: |
-      sh -c '
-        set -ex
-        cd /work/out-${PROFILE:-13}
-
-        qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          debian.x86_64-${PROFILE:-13}-xfs-cloud-init.raw \
-          debian.x86_64-${PROFILE:-13}-xfs-cloud-init-zstd.qcow2
-
-        for img in *.qcow2
-        do
-          sha256sum "$$img" > "$$img.sha256sum.txt"
-        done
-      '
+      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-an-pack.sh
+    entrypoint: /kiwi-ng-build-an-pack.sh
