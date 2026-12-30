@@ -107,6 +107,7 @@ PROFILE=13-cloud docker compose up --remove-orphans
 ```sh
 cd kiwi-ng/alma9/xfs/cloud-init
 docker compose up --remove-orphans
+PROFILE=9-cloud docker compose up --remove-orphans
 ```
 
 #### Artix
