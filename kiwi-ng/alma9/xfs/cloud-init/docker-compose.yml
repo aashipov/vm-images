@@ -1,36 +1,15 @@
+name: alma9cloudinit
+
 services:
-  kiwi-build:
+  build:
     image: aashipov/vm-images:kiwi-ng-alma9
     privileged: true
+    environment:
+      FORMATS: qcow2
+      QCOW2_COMP: zstd
     volumes:
       - /dev:/dev
-      - .:/work
+      - ./:/work/
       - ./../../../../kiwi-ng-cache/alma9:/var/cache/kiwi
-    command: |
-      sh -c '
-        set -e
-        rm -rf /work/out
-        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/out
-      '
-
-  compress-image:
-    image: aashipov/vm-images:kiwi-ng-alma9
-    depends_on:
-      kiwi-build:
-        condition: service_completed_successfully
-    volumes:
-      - .:/work
-    command: |
-      sh -c '
-        set -ex
-        cd /work/out
-
-        qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          "${PROFILE:-alma9}.x86_64-xfs-cloud-init.raw" \
-          "${PROFILE:-alma9}.x86_64-xfs-cloud-init-zstd.qcow2"
-
-        for img in *.qcow2
-        do
-          sha256sum "$$img" > "$$img.sha256sum.txt"
-        done
-      '
+      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-an-pack.sh
+    entrypoint: /kiwi-ng-build-an-pack.sh

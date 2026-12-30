@@ -1,36 +1,15 @@
+name: archrollingcloudinit
+
 services:
   build:
     image: aashipov/vm-images:kiwi-ng-archrolling
     privileged: true
+    environment:
+      FORMATS: qcow2
+      QCOW2_COMP: zstd
     volumes:
       - /dev:/dev
-      - .:/work
-      - ./../../../../kiwi-ng-cache/arch:/var/cache/kiwi
-    command: |
-      sh -c '
-        set -e
-        rm -rf /work/out
-        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/out
-      '
-
-  compress-image:
-    image: aashipov/vm-images:kiwi-ng-archrolling
-    depends_on:
-      build:
-        condition: service_completed_successfully
-    volumes:
-      - .:/work
-    command: |
-      sh -c '
-        set -ex
-        cd /work/out
-
-        qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          "${PROFILE:-arch}.x86_64-xfs-cloud-init.raw" \
-          "${PROFILE:-arch}.x86_64-xfs-cloud-init-zstd.qcow2"
-
-        for img in *.qcow2
-        do
-          sha256sum "$$img" > "$$img.sha256sum.txt"
-        done
-      '
+      - ./:/work/
+      - ./../../../../kiwi-ng-cache/archrolling:/var/cache/kiwi
+      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-an-pack.sh
+    entrypoint: /kiwi-ng-build-an-pack.sh
