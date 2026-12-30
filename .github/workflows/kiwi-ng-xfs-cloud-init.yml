@@ -35,8 +35,8 @@ jobs:
       - name: Bake
         run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml ${{ inputs.distro }}
 
-      - name: Build regular kernel
-        if: ${{ inputs.distro == 'archrolling' || inputs.distro == 'alma9' }}
+      - name: Build archrolling
+        if: ${{ inputs.distro == 'archrolling' }}
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
         run: docker compose up
 
@@ -44,6 +44,13 @@ jobs:
         if: ${{ inputs.distro == 'artixrolling' }}
         working-directory: kiwi-ng/${{ inputs.distro }}/xfs/base
         run: docker compose up
+
+      - name: Alma 9
+        if: inputs.distro == 'alma9'
+        working-directory: kiwi-ng/${{ inputs.distro }}/xfs/cloud-init
+        run: |
+          docker compose up
+          PROFILE=9-cloud docker compose up
 
       - name: Debian 12
         if: inputs.distro == 'debian12'

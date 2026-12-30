@@ -5,6 +5,7 @@ services:
     image: aashipov/vm-images:kiwi-ng-alma9
     privileged: true
     environment:
+      PROFILE: ${PROFILE:-9}
       FORMATS: qcow2
       QCOW2_COMP: zstd
     volumes:
