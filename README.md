@@ -1,10 +1,16 @@
 # VM disk images
 
-'Infrastructure as Code' doctrine is gaining popularity. A rare 'pre-fabricated' 'golden image' is flexible enough or fits a particular purpose.
+While the **Infrastructure as Code** doctrine is gaining popularity, few pre-fabricated **Golden Images** are flexible enough to serve multiple roles out of the box.
 
-RedHat, Inc advise [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) (which is faster and can only grow, `ext4` can also shrink).
+- **Filesystem:** Red Hat recommends [XFS-backed storage](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/overview-of-available-file-systems) for performance (it can only grow, unlike `ext4` which also supports shrinking).
 
-`cloud` kernel presents major limitations (e.g., modules missing for L2TP VPN)
+- **Kernel:** Standard `cloud` kernels often impose major limitations (such as missing kernel modules required for L2TP VPNs)
+
+This project is a reproducible, declarative, multi-distro **Golden Image** factory supporting:
+
+- Standard `cloud-init` deployments
+- An opinionated **Fat Image** ("Kitchen Sink" build combining a desktop environment, VM host, buildbed, and more)
+- Debian Flavors: Provide separate image builds for both the generic and cloud kernels
 
 ## Requirements
 

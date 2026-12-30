@@ -159,6 +159,7 @@
         <package name="vim" />
         <package name="xz-utils" />
         <package name="zstd" />
+        <package name="dialog" />
     </packages>
 
     <!-- ============================================================ -->
