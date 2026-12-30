@@ -10,7 +10,11 @@
     <!--  Profiles (Suite x Kernel)                                   -->
     <!-- ============================================================ -->
     <profiles>
-        <profile name="12" description="Debian Bookworm (Regular Kernel)" />
+        <profile
+            name="12"
+            description="Debian Bookworm (Regular Kernel)"
+            import="true"
+        />
         <profile name="12-cloud" description="Debian Bookworm (Cloud Kernel)" />
     </profiles>
 
@@ -20,7 +24,6 @@
     <preferences>
         <type
             image="oem"
-            format="qcow2"
             gpt_hybrid_mbr="true"
             firmware="efi"
             efipartsize="128"
