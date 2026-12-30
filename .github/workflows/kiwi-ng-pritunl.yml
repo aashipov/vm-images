@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Bake
-        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml bookworm
+        run: docker buildx bake -f build-env-kiwi-ng-bake-compose.yml debian12
 
       - name: Pritunl
         working-directory: kiwi-ng/debian12/xfs/pritunl

@@ -1,47 +1,18 @@
+name: debian12pritunl
+
 services:
-  kiwi-build:
-    image: aashipov/vm-images:kiwi-ng-bookworm
+  build:
+    image: aashipov/vm-images:kiwi-ng-debian12
     privileged: true
+    environment:
+      FORMATS: qcow2 vmdk ova vhdx
+      QCOW2_COMP: zstd
     volumes:
       - /dev:/dev
-      - .:/work
-      - ./../../../../kiwi-ng-cache/debian12pritunl:/var/cache/kiwi
+      - ./:/work/
+      - ./../../../../kiwi-ng-cache/debian12:/var/cache/kiwi
+      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-an-pack.sh
       - ./src/root/usr/share/keyrings/pritunl.gpg:/usr/share/keyrings/pritunl.gpg
       - ./src/root/usr/share/keyrings/mongodb-server-4.4.gpg:/usr/share/keyrings/mongodb-server-4.4.gpg
       - ./src/root/usr/share/keyrings/openvpn-repo.gpg:/usr/share/keyrings/openvpn-repo.gpg
-    command: |
-      sh -c '
-        set -e
-        rm -rf /work/out
-        kiwi-ng --type=oem system build --description=/work/src --target-dir=/work/out
-      '
-
-  compress-image:
-    image: aashipov/vm-images:kiwi-ng-bookworm
-    depends_on:
-      kiwi-build:
-        condition: service_completed_successfully
-    volumes:
-      - .:/work
-    command: |
-      sh -c '
-        set -ex
-        cd /work/out
-
-        qemu-img convert -O qcow2 -c -o compression_type=zstd \
-          "bookworm.x86_64-pritunl.raw" \
-          "bookworm.x86_64-pritunl-zstd.qcow2"
-
-        qemu-img convert -f raw -O vmdk -o subformat=streamOptimized,adapter_type=lsilogic \
-          bookworm.x86_64-pritunl.raw \
-          bookworm.x86_64-pritunl.vmdk
-
-        cp /work/template.ovf ./
-        tar --format=ustar -cvf bookworm.x86_64-pritunl.ova template.ovf bookworm.x86_64-pritunl.vmdk
-
-        for img in *.qcow2 *.vmdk *.ova
-        do
-          [ -e "$$img" ] || continue;
-          sha256sum "$$img" > "$$img.sha256sum.txt";
-        done
-      '
+    entrypoint: /kiwi-ng-build-an-pack.sh
