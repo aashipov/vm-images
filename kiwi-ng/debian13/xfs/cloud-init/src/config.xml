@@ -20,7 +20,6 @@
     <preferences>
         <type
             image="oem"
-            format="qcow2"
             gpt_hybrid_mbr="true"
             firmware="efi"
             efipartsize="128"
@@ -99,12 +98,12 @@
         <package name="parted" />
     </packages>
 
-    <packages type="image" profiles="trixie">
+    <packages type="image" profiles="13">
         <package name="linux-image-amd64" />
         <package name="firmware-linux-free" />
     </packages>
 
-    <packages type="image" profiles="trixie-cloud">
+    <packages type="image" profiles="13-cloud">
         <package name="linux-image-cloud-amd64" />
     </packages>
 
