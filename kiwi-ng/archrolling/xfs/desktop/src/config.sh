@@ -27,6 +27,8 @@ visudo -cf /etc/sudoers.d/10-wheel
 pacman -U --noconfirm /tmp/xrdp*.pkg.tar.zst
 pacman -U --noconfirm /tmp/xorgxrdp*.pkg.tar.zst
 systemctl enable xrdp
+# wayrdp
+pacman -U --noconfirm /tmp/wayrdp*.pkg.tar.zst
 
 # Enable core system services
 systemctl enable sshd

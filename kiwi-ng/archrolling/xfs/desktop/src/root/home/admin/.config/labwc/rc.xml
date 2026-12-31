@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<labwc_config>
+
+  <theme>
+      <name>Adwaita-Dark</name>
+      <titleLayout>icon:iconify,max,close</titleLayout>
+  </theme>
+  <windowRules>
+      <windowRule identifier="*" serverDecoration="yes" />
+  </windowRules>
+
+  <keyboard>
+    <keybind key="A-Tab">
+      <action name="NextWindow" />
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close" />
+    </keybind>
+    <keybind key="A-Space">
+      <action name="ShowMenu" menu="client-menu" />
+    </keybind>
+    <!-- Print Screen -->
+    <keybind key="Print">
+      <action name="Execute">
+        <command>grim</command>
+      </action>
+    </keybind>
+    <!-- Menu -->
+    <keybind key="W-m">
+      <action name="Execute">
+        <command>wmenu-run</command>
+      </action>
+    </keybind>
+    <!-- Terminal emulator -->
+    <keybind key="W-Return">
+      <action name="Execute">
+        <command>xfce4-terminal</command>
+      </action>
+    </keybind>
+    <!-- Exit -->
+    <keybind key="C-A-BackSpace">
+      <action name="Execute">
+        <command>labwc --exit</command>
+      </action>
+    </keybind>
+  </keyboard>
+
+</labwc_config>
