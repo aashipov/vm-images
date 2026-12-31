@@ -1,0 +1,26 @@
+## ~/.config/systemd/user/wayrdp-launcher.service
+## Allow your user systemd instance to start at boot without a local login
+#sudo loginctl enable-linger "$USER"
+## Reload user units and enable wayrdp at boot
+#systemctl --user daemon-reload
+#systemctl --user enable --now wayrdp-launcher.service
+
+[Unit]
+Description=Headless Wayland RDP Server (wayrdp)
+After=network-online.target pipewire.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Default compositor (can be overridden with systemctl --user edit wayrdp-launcher.service)
+Environment="COMPOSITOR=labwc"
+ExecStart=%h/.local/bin/wayrdp-launcher.sh
+Restart=on-failure
+RestartSec=3
+
+# Clean up the whole process group (wayrdp + headless compositor) on stop
+KillMode=control-group
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

@@ -12,10 +12,10 @@
 #sudo install -Dm755 build/wayrdp /usr/local/bin/wayrdp
 #sudo install -Dm755 build/wayrdp-probe /usr/local/bin/wayrdp-probe
 
-# xfreerdp3 /v:bios:3389 /u:admin /p:admin /sec:tls /gfx:rfx /cert:tofu /w:1600 /h:896
+# xfreerdp3 /v:bios:3389 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
 
 # Usage: ./start-wayrdp.sh [labwc|sway]
-COMPOSITOR="${1:-labwc}"
+COMPOSITOR="${COMPOSITOR:-${1:-labwc}}"
 
 configure_wayrdp() {
     wayrdp_dir="${XDG_CONFIG_HOME:-$HOME/.config}/wayrdp"
@@ -44,6 +44,7 @@ main() {
 
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WLR_BACKENDS=headless
+    export WLR_RENDERER=pixman
     export WLR_LIBINPUT_NO_DEVICES=1
 
     # Both Sway and labwc inherit these wlroots XKB defaults
@@ -73,9 +74,15 @@ main() {
 
     export WAYLAND_DISPLAY=$(basename "${sock}")
 
-    # Optional: Force 1600x896 headless resolution to match your xfreerdp3 client flags
+    # Wait for headless output to register and apply resolution before starting wayrdp
     if command -v wlr-randr >/dev/null 2>&1; then
-        wlr-randr --output HEADLESS-1 --custom-mode 1600x896 2>/dev/null || true
+        for _ in 1 2 3 4 5 6 7 8 9 10; do
+            out=$(wlr-randr 2>/dev/null | awk '/^[^[:space:]]/ {print $1; exit}')
+            if [ -n "${out}" ] && wlr-randr --output "${out}" --custom-mode "${WAYRDP_RES:-1600x896}" 2>/dev/null; then
+                break
+            fi
+            sleep 0.2
+        done
     fi
 
     # Import environment into systemd user session so PipeWire audio & portals work
