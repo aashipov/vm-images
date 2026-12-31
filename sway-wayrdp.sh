@@ -1,8 +1,6 @@
 #!/bin/sh
 
-#sudo apt update && sudo apt install --no-install-recommends -y git build-essential pkg-config wayland-scanner libwayland-dev wayland-protocols wlr-protocols libxkbcommon-dev freerdp3-dev libwinpr3-dev libpipewire-0.3-dev libssl-dev linux-libc-dev openssl
-
-# sudo pacman -S --needed sway wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland base-devel git wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
+# sudo pacman -S --needed labwc sway wlr-randr wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland base-devel git wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
 
 #git clone https://github.com/danilofalcao/wayrdp.git
 #cd wayrdp
@@ -11,6 +9,9 @@
 #sudo install -Dm755 build/wayrdp-probe /usr/local/bin/wayrdp-probe
 
 # xfreerdp3 /v:bios:3389 /u:admin /p:admin /sec:tls /gfx:rfx /cert:tofu /w:1600 /h:896
+
+# Usage: ./start-wayrdp.sh [labwc|sway]
+COMPOSITOR="${1:-labwc}"
 
 configure_wayrdp() {
     wayrdp_dir="${XDG_CONFIG_HOME:-$HOME/.config}/wayrdp"
@@ -21,7 +22,7 @@ configure_wayrdp() {
     if [ ! -s "${wayrdp_dir}/wayrdp.conf" ]
     then
         pw_hash=$(printf '%s\n' "admin" | wayrdp --hash-password)
-        cat << EOF > "${wayrdp_dir}/wayrdp.conf"
+cat << EOF > "${wayrdp_dir}/wayrdp.conf"
 port = 3389
 bind = 0.0.0.0
 username = admin
@@ -32,18 +33,27 @@ EOF
 }
 
 main() {
+    if ! command -v "${COMPOSITOR}" >/dev/null 2>&1; then
+        echo "Error: Compositor '${COMPOSITOR}' not found." >&2
+        exit 1
+    fi
+
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WLR_BACKENDS=headless
     export WLR_LIBINPUT_NO_DEVICES=1
 
-    # Set XKB variables BEFORE Sway and wayrdp start so both inherit us,ru
+    # Both Sway and labwc inherit these wlroots XKB defaults
     export XKB_DEFAULT_LAYOUT=us,ru
     export XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle
 
-    sway &
-    sway_pid=$!
+    # Optional: Set initial headless resolution (works on newer wlroots / labwc)
+    export WLR_HEADLESS_OUTPUTS=1
 
-    # Wait up to 5 seconds for Sway's Wayland socket to appear
+    "${COMPOSITOR}" &
+    comp_pid=$!
+
+    # Wait up to 5 seconds for the compositor's Wayland socket to appear
+    sock=""
     for _ in 1 2 3 4 5 6 7 8 9 10
     do
         sock=$(ls -t "${XDG_RUNTIME_DIR}"/wayland-* 2>/dev/null | grep -v '\.lock$' | head -n1)
@@ -51,12 +61,23 @@ main() {
         sleep 0.5
     done
 
+    if [ -z "${sock}" ]; then
+        echo "Error: Timed out waiting for Wayland socket from ${COMPOSITOR}." >&2
+        kill "${comp_pid}" 2>/dev/null
+        exit 1
+    fi
+
     export WAYLAND_DISPLAY=$(basename "${sock}")
+
+    # Optional: Force 1600x896 headless resolution to match your xfreerdp3 client flags
+    if command -v wlr-randr >/dev/null 2>&1; then
+        wlr-randr --output HEADLESS-1 --custom-mode 1600x896 2>/dev/null || true
+    fi
 
     # Import environment into systemd user session so PipeWire audio & portals work
     systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS
 
-    trap 'kill "${sway_pid}" 2>/dev/null' EXIT INT TERM
+    trap 'kill "${comp_pid}" 2>/dev/null' EXIT INT TERM
 
     # Verify compositor readiness before listening
     wayrdp --check
