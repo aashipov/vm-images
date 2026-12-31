@@ -1,10 +1,6 @@
 #!/bin/sh
 
-# sudo pacman -S --needed labwc sway wlr-randr wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland base-devel git wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
-
-# sudo apt update && sudo apt install -y labwc sway wlr-randr wmenu xfce4-terminal thunar wl-clipboard xwayland build-essential git pkg-config libwayland-dev wayland-protocols libxkbcommon-dev freerdp3-dev libwinpr3-dev libpipewire-0.3-dev libssl-dev linux-libc-dev zlib1g-dev
-# git clone https://gitlab.freedesktop.org/wlroots/wlr-protocols.git
-# sudo make -C wlr-protocols install
+# sudo pacman -S --needed labwc sway wlr-randr wmenu wl-clipboard xorg-xwayland wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
 
 #git clone https://github.com/danilofalcao/wayrdp.git
 #cd wayrdp
@@ -12,7 +8,7 @@
 #sudo install -Dm755 build/wayrdp /usr/local/bin/wayrdp
 #sudo install -Dm755 build/wayrdp-probe /usr/local/bin/wayrdp-probe
 
-# xfreerdp3 /v:bios:3389 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
+# xfreerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
 
 # Usage: ./start-wayrdp.sh [labwc|sway]
 COMPOSITOR="${COMPOSITOR:-${1:-labwc}}"
@@ -27,7 +23,7 @@ configure_wayrdp() {
     then
         pw_hash=$(printf '%s\n' "admin" | wayrdp --hash-password)
 cat << EOF > "${wayrdp_dir}/wayrdp.conf"
-port = 3389
+port = 3390
 bind = 0.0.0.0
 username = admin
 password_hash = ${pw_hash}
