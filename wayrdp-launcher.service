@@ -14,7 +14,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 # Default compositor (can be overridden with systemctl --user edit wayrdp-launcher.service)
-Environment="COMPOSITOR=labwc"
+Environment="COMPOSITOR=sway"
 ExecStart=%h/.local/bin/wayrdp-launcher.sh
 Restart=on-failure
 RestartSec=3

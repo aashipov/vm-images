@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# sudo pacman -S --needed labwc sway wlr-randr wmenu wl-clipboard xorg-xwayland wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
+# sudo pacman -S --needed labwc sway wlr-randr wmenu wl-clipboard xorg-xwayland wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
 #git clone https://github.com/danilofalcao/wayrdp.git
 #cd wayrdp
@@ -39,6 +39,8 @@ main() {
     fi
 
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export XDG_SESSION_TYPE=wayland
+    export XDG_CURRENT_DESKTOP="${COMPOSITOR}"
     export WLR_BACKENDS=headless
     export WLR_RENDERER=pixman
     export WLR_LIBINPUT_NO_DEVICES=1
@@ -81,8 +83,9 @@ main() {
         done
     fi
 
-    # Import environment into systemd user session so PipeWire audio & portals work
-    systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS
+    # Import environment into D-Bus & systemd user session so PipeWire audio & portals work
+    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS 2>/dev/null || \
+        systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS
 
     trap 'kill "${comp_pid}" 2>/dev/null' EXIT INT TERM
 
