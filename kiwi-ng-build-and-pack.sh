@@ -5,7 +5,7 @@ set -eux
 PROFILE="${PROFILE:-}"
 DEBUG="${DEBUG:-}"
 FORMATS="${FORMATS:-qcow2}"       # space-separated: qcow2 ova vhdx
-QCOW2_COMP="${QCOW2_COMP:-zstd}" # zstd | zlib | auto
+QCOW2_COMP="${QCOW2_COMP:-}" # zstd
 
 if [ -n "${PROFILE}" ]
 then
@@ -111,28 +111,14 @@ echo "==> Converting ${RAW_FILE} (formats: ${FORMATS}, qcow2: ${QCOW2_COMP})"
 case " ${FORMATS} " in
     *" qcow2 "*)
         COMP="${QCOW2_COMP}"
-        if [ "${COMP}" = "auto" ]
-        then
-            if qemu-img convert -O qcow2 --help 2>&1 | grep -q "compression_type"
-            then
-                COMP="zstd"
-            else
-                COMP="zlib"
-            fi
-        fi
-
         case "${COMP}" in
             zstd)
                 qemu-img convert -f raw -O qcow2 -c -o compression_type=zstd \
                     "${RAW_FILE}" "${BASE}-zstd.qcow2"
                 ;;
-            zlib)
+            *)
                 qemu-img convert -O qcow2 -c \
                     "${RAW_FILE}" "${BASE}.qcow2"
-                ;;
-            *)
-                echo "Error: Unknown QCOW2_COMP='${COMP}' (expected zstd, zlib, or auto)" >&2
-                exit 1
                 ;;
         esac
         ;;
