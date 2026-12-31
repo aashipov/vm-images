@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# sudo apt update && sudo apt install --no-install-recommends sway wayvnc wmenu xfce4-terminal thunar wl-clipboard xwayland
+# sudo apt update && sudo apt install --no-install-recommends sway wayvnc wmenu xfce4-terminal thunar wl-clipboard xwayland libglib2.0-bin dconf-gsettings-backend
 # vncviewer debian::5900 -FullScreen
 # Ctrl+Alt+M to launch tigervnc pop-up menu
 
@@ -33,6 +33,8 @@ password=admin
 rsa_private_key_file=rsa_key.pem
 private_key_file=tls_key.pem
 certificate_file=tls_cert.pem
+xkb_layout=us,ru
+xkb_options=grp:alt_shift_toggle
 EOF
     fi
 
