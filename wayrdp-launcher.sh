@@ -2,6 +2,10 @@
 
 # sudo pacman -S --needed labwc sway wlr-randr wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland base-devel git wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols
 
+# sudo apt update && sudo apt install -y labwc sway wlr-randr wmenu xfce4-terminal thunar wl-clipboard xwayland build-essential git pkg-config libwayland-dev wayland-protocols libxkbcommon-dev freerdp3-dev libwinpr3-dev libpipewire-0.3-dev libssl-dev linux-libc-dev zlib1g-dev
+# git clone https://gitlab.freedesktop.org/wlroots/wlr-protocols.git
+# sudo make -C wlr-protocols install
+
 #git clone https://github.com/danilofalcao/wayrdp.git
 #cd wayrdp
 #make
