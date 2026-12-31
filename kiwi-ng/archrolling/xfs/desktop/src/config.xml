@@ -153,13 +153,29 @@
         <package name="tint2" />
         <package name="xorg-setxkbmap" />
         <package name="xorg-xkbcomp" />
-        <package name="weston" />
         <package name="dmenu" />
         <package name="gnome-themes-extra" />
         <package name="adwaita-icon-theme" />
         <package name="freerdp" />
         <package name="xscreensaver" />
         <package name="ttf-liberation" />
+        <package name="labwc" />
+        <package name="sway" />
+        <package name="grim" />
+        <package name="wlr-randr" />
+        <package name="wmenu" />
+        <package name="wl-clipboard" />
+        <package name="xorg-xwayland" />
+        <package name="wayland" />
+        <package name="wayland-protocols" />
+        <package name="libxkbcommon" />
+        <package name="freerdp" />
+        <package name="libpipewire" />
+        <package name="openssl" />
+        <package name="wlr-protocols" />
+        <package name="xdg-desktop-portal" />
+        <package name="xdg-desktop-portal-wlr" />
+        <package name="xdg-desktop-portal-gtk" />
     </packages>
 
     <!-- ============================================================ -->

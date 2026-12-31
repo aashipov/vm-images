@@ -1,16 +1,10 @@
 #!/bin/sh
 
-# sudo pacman -S --needed labwc sway wlr-randr wmenu wl-clipboard xorg-xwayland wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
-
-#git clone https://github.com/danilofalcao/wayrdp.git
-#cd wayrdp
-#make
-#sudo install -Dm755 build/wayrdp /usr/local/bin/wayrdp
-#sudo install -Dm755 build/wayrdp-probe /usr/local/bin/wayrdp-probe
+# sudo pacman -S --needed labwc sway grim wlr-randr wmenu wl-clipboard xorg-xwayland wayland wayland-protocols libxkbcommon freerdp libpipewire openssl wlr-protocols xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
 # xfreerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
 
-# Usage: ./start-wayrdp.sh [labwc|sway]
+# Usage: ./wayrdp-launcher.sh [labwc|sway]
 COMPOSITOR="${COMPOSITOR:-${1:-labwc}}"
 
 configure_wayrdp() {
