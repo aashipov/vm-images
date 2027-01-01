@@ -30,7 +30,11 @@ systemctl --user daemon-reload
 systemctl --user enable --now wayrdp-launcher.service
 ```
 
-`xfreerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896`
+```sh
+xfreerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
+wlfreerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
+sdl-freerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896
+```
 
 ## waypipe (Wayland to Wayland)
 

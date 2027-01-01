@@ -38,6 +38,7 @@ main() {
     export WLR_BACKENDS=headless
     export WLR_RENDERER=pixman
     export WLR_LIBINPUT_NO_DEVICES=1
+    export WLR_NO_HARDWARE_CURSORS=1
 
     # Both Sway and labwc inherit these wlroots XKB defaults
     export XKB_DEFAULT_LAYOUT=us,ru
