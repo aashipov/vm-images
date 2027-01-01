@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# Arch:   sudo pacman -S --needed labwc sway wayvnc wlr-randr wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland openssl openssh
-# Debian: sudo apt update && sudo apt install --no-install-recommends labwc sway wayvnc wlr-randr wmenu xfce4-terminal thunar wl-clipboard xwayland libglib2.0-bin dconf-gsettings-backend openssl openssh-client
+# Arch:   sudo pacman -S --needed labwc sway wayvnc wlr-randr wmenu wl-clipboard xorg-xwayland
+# Debian: sudo apt update && sudo apt install --no-install-recommends labwc sway wayvnc wlr-randr wmenu wl-clipboard xwayland
 
 # Client:
 # vncviewer bios::5900
@@ -58,7 +58,7 @@ main() {
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WLR_BACKENDS=headless
     export WLR_LIBINPUT_NO_DEVICES=1
-    # export WLR_RENDERER=pixman
+    export WLR_RENDERER=pixman
 
     # Both Sway and labwc inherit these wlroots XKB defaults
     export XKB_DEFAULT_LAYOUT=us,ru
@@ -67,14 +67,21 @@ main() {
     # Set initial headless output
     export WLR_HEADLESS_OUTPUTS=1
 
-    "${COMPOSITOR}" &
+    old_socks=$(ls "${XDG_RUNTIME_DIR}"/wayland-* 2>/dev/null | grep -v '\.lock$')
+
+    dbus-run-session -- "${COMPOSITOR}" &
     comp_pid=$!
 
     # Wait up to 5 seconds for the compositor's Wayland socket to appear
     sock=""
     for _ in 1 2 3 4 5 6 7 8 9 10
     do
-        sock=$(ls -t "${XDG_RUNTIME_DIR}"/wayland-* 2>/dev/null | grep -v '\.lock$' | head -n1)
+        for s in "${XDG_RUNTIME_DIR}"/wayland-*; do
+            case "${s}" in *.lock|*\*) continue ;; esac
+            case " ${old_socks} " in *" ${s} "*) continue ;; esac
+            sock="${s}"
+            break
+        done
         [ -n "${sock}" ] && break
         sleep 0.5
     done
@@ -90,11 +97,6 @@ main() {
     # Match headless output resolution
     if command -v wlr-randr >/dev/null 2>&1; then
         wlr-randr --output HEADLESS-1 --custom-mode 1600x896 2>/dev/null || true
-    fi
-
-    # Import environment into systemd user session so PipeWire & portals work
-    if command -v systemctl >/dev/null 2>&1; then
-        systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS 2>/dev/null || true
     fi
 
     trap 'kill "${comp_pid}" 2>/dev/null' EXIT INT TERM

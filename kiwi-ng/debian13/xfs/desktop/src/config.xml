@@ -172,7 +172,6 @@
         <package name="openbox" />
         <package name="tint2" />
         <package name="x11-xkb-utils" />
-        <package name="weston" />
         <package name="xrdp" />
         <package name="xorgxrdp" />
         <package name="winpr3-utils" />
@@ -184,6 +183,26 @@
         <package name="xscreensaver" />
         <package name="fonts-liberation" />
         <package name="fonts-liberation2" />
+        <package name="labwc" />
+        <package name="sway" />
+        <package name="grim" />
+        <package name="wlr-randr" />
+        <package name="wmenu" />
+        <package name="wl-clipboard" />
+        <package name="xwayland" />
+        <package name="libwayland-client0" />
+        <package name="libwayland-server0" />
+        <package name="wayland-protocols" />
+        <package name="libxkbcommon0" />
+        <package name="freerdp3-wayland" />
+        <package name="libpipewire-0.3-0t64" />
+        <package name="openssl" />
+        <package name="xdg-desktop-portal" />
+        <package name="xdg-desktop-portal-wlr" />
+        <package name="xdg-desktop-portal-gtk" />
+        <package name="waypipe" />
+        <package name="mesa-vulkan-drivers" />
+        <package name="wayvnc" />
     </packages>
 
     <!-- ============================================================ -->

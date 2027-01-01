@@ -65,3 +65,7 @@ systemctl --user daemon-reload
 systemctl --user disable --now wayrdp-launcher.service
 systemctl --user enable --now wayvnc-launcher.service
 ```
+
+```sh
+vncviewer bios::5900
+```

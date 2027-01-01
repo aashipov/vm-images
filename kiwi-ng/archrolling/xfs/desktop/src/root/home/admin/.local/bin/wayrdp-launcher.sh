@@ -47,14 +47,21 @@ main() {
     # Optional: Set initial headless resolution (works on newer wlroots / labwc)
     export WLR_HEADLESS_OUTPUTS=1
 
-    "${COMPOSITOR}" &
+    old_socks=$(ls "${XDG_RUNTIME_DIR}"/wayland-* 2>/dev/null | grep -v '\.lock$')
+
+    dbus-run-session -- "${COMPOSITOR}" &
     comp_pid=$!
 
     # Wait up to 5 seconds for the compositor's Wayland socket to appear
     sock=""
     for _ in 1 2 3 4 5 6 7 8 9 10
     do
-        sock=$(ls -t "${XDG_RUNTIME_DIR}"/wayland-* 2>/dev/null | grep -v '\.lock$' | head -n1)
+        for s in "${XDG_RUNTIME_DIR}"/wayland-*; do
+            case "${s}" in *.lock|*\*) continue ;; esac
+            case " ${old_socks} " in *" ${s} "*) continue ;; esac
+            sock="${s}"
+            break
+        done
         [ -n "${sock}" ] && break
         sleep 0.5
     done
@@ -77,10 +84,6 @@ main() {
             sleep 0.2
         done
     fi
-
-    # Import environment into D-Bus & systemd user session so PipeWire audio & portals work
-    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS 2>/dev/null || \
-        systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XKB_DEFAULT_LAYOUT XKB_DEFAULT_OPTIONS
 
     trap 'kill "${comp_pid}" 2>/dev/null' EXIT INT TERM
 

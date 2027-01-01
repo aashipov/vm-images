@@ -19,10 +19,38 @@ sudo systemctl enable --now networking
 ping google.com
 ```
 
+## i3/Sway configuration for waypipe/VNC
+
+Adjust host sway config, use `$mod+Pause` keys to switch between modes
+
+```ini
+# Pass key strokes via waypipe
+mode "passthrough" {
+    bindsym $mod+Pause mode "default"
+}
+bindsym $mod+Pause mode "passthrough"
+```
+
 ## Baremetal X Window Server
 
 Log-in as `admin/admin`, launch `startx` (no vital need for Display Manager)
 
 ## RDP
 
-`xrdp` + `openbox` on 3389, `weston-runner` on 3390
+### xrdp + xorgxrdp
+
+`xrdp` + `openbox` by default on 3389
+
+## wayvnc
+
+```sh
+sudo loginctl enable-linger "$USER"
+## Reload user units and enable wayvnc at boot
+systemctl --user daemon-reload
+systemctl --user disable --now wayrdp-launcher.service
+systemctl --user enable --now wayvnc-launcher.service
+```
+
+```sh
+vncviewer bios::5900
+```
