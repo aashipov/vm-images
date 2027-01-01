@@ -1,0 +1,27 @@
+## mkdir -p ~/.config/systemd/user/
+## ~/.config/systemd/user/wayvnc-launcher.service
+## Allow your user systemd instance to start at boot without a local login
+#sudo loginctl enable-linger "$USER"
+## Reload user units and enable wayvnc at boot
+#systemctl --user daemon-reload
+#systemctl --user enable --now wayvnc-launcher.service
+
+[Unit]
+Description=Headless Wayland RDP Server (wayvnc)
+After=network-online.target pipewire.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Default compositor (can be overridden with systemctl --user edit wayvnc-launcher.service)
+Environment="COMPOSITOR=sway"
+ExecStart=%h/.local/bin/wayvnc-launcher.sh
+Restart=on-failure
+RestartSec=3
+
+# Clean up the whole process group (wayvnc + headless compositor) on stop
+KillMode=control-group
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

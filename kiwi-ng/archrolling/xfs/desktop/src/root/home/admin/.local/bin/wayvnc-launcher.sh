@@ -3,12 +3,12 @@
 # Arch:   sudo pacman -S --needed labwc sway wayvnc wlr-randr wmenu xfce4-terminal thunar wl-clipboard xorg-xwayland openssl openssh
 # Debian: sudo apt update && sudo apt install --no-install-recommends labwc sway wayvnc wlr-randr wmenu xfce4-terminal thunar wl-clipboard xwayland libglib2.0-bin dconf-gsettings-backend openssl openssh-client
 
-# Client: 
+# Client:
 # vncviewer bios::5900
 # -FullScreen -FullscreenSystemKeys=1
 # Menu:   Ctrl+Alt+M to launch TigerVNC pop-up menu
 
-# Usage: ./start-wayvnc.sh [labwc|sway]
+# Usage: ./wayvnc-launcher.sh.sh [labwc|sway]
 COMPOSITOR="${1:-labwc}"
 
 configure_wayvnc() {
@@ -32,8 +32,7 @@ cat << 'EOF' > "${wayvnc_dir}/config"
 use_relative_paths=true
 address=0.0.0.0
 enable_auth=true
-username=admin
-password=admin
+enable_pam=true
 rsa_private_key_file=rsa_key.pem
 private_key_file=tls_key.pem
 certificate_file=tls_cert.pem
