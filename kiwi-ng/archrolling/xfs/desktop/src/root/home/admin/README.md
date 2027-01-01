@@ -9,6 +9,18 @@ nmcli device wifi list
 nmcli device wifi connect <WiFi network name> password <password>
 ```
 
+## i3/Sway configuration for waypipe/VNC
+
+Adjust host sway config, use `$mod+Pause` keys to switch between modes
+
+```ini
+# Pass key strokes via waypipe
+mode "passthrough" {
+    bindsym $mod+Pause mode "default"
+}
+bindsym $mod+Pause mode "passthrough"
+```
+
 ## Baremetal X Window Server
 
 Log-in as `admin/admin`, launch `startx` (no vital need for Display Manager)
@@ -27,6 +39,7 @@ As `admin/admin`
 sudo loginctl enable-linger "$USER"
 ## Reload user units and enable wayrdp at boot
 systemctl --user daemon-reload
+systemctl --user disable --now wayvnc-launcher.service
 systemctl --user enable --now wayrdp-launcher.service
 ```
 
@@ -38,17 +51,17 @@ sdl-freerdp3 /v:bios:3390 /u:admin /p:admin /sec:tls /cert:tofu /w:1600 /h:896 /
 
 ## waypipe (Wayland to Wayland)
 
-Adjust host sway config, use `$mod+Pause` keys to switch between modes
-
-```ini
-# Pass key strokes via waypipe
-mode "passthrough" {
-    bindsym $mod+Pause mode "default"
-}
-bindsym $mod+Pause mode "passthrough"
-```
-
 ```sh
 sudo pacman -S --needed waypipe vulkan-swrast
 waypipe --no-gpu --compress zstd=3 ssh admin@bios sway
+```
+
+## wayvnc
+
+```sh
+sudo loginctl enable-linger "$USER"
+## Reload user units and enable wayvnc at boot
+systemctl --user daemon-reload
+systemctl --user disable --now wayrdp-launcher.service
+systemctl --user enable --now wayvnc-launcher.service
 ```
