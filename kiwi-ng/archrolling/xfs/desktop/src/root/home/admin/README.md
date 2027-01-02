@@ -25,11 +25,15 @@ bindsym $mod+Pause mode "passthrough"
 
 Log-in as `admin/admin`, launch `startx` (no vital need for Display Manager)
 
-## RDP
+## RDP & VNC
 
 ### xrdp + xorgxrdp
 
 `xrdp` + `openbox` by default on 3389
+
+### TigerVNC
+
+5901 port, password is `admin`
 
 ### wayrdp
 

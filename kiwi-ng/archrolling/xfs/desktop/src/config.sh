@@ -39,6 +39,8 @@ systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.serv
 systemctl disable dnsmasq
 # Enable first boot service
 systemctl enable first-boot.service
+# TigerVNC
+systemctl enable vncserver@:1.service
 
 # Enable DNS resolution via systemd-resolved
 systemctl enable systemd-resolved
@@ -64,3 +66,6 @@ rm -rf /tmp/* /var/tmp/*
 
 # fix admin user
 chown -R 10001:10001 /home/admin/
+# TigerVNC
+chmod 700 /home/admin/.vnc
+chmod 600 /home/admin/.vnc/passwd

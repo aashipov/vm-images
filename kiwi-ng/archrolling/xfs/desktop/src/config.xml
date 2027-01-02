@@ -179,6 +179,8 @@
         <package name="waypipe" />
         <package name="vulkan-swrast" />
         <package name="wayvnc" />
+        <package name="tigervnc" />
+        <package name="xorg-xauth" />
     </packages>
 
     <!-- ============================================================ -->
