@@ -27,6 +27,8 @@ systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.serv
 systemctl disable dnsmasq
 # Enable first boot service
 systemctl enable first-boot.service
+# TigerVNC
+systemctl enable tigervncserver@:1.service
 
 # Clean instance-specific state so everything initializes fresh on first boot
 truncate -s 0 /etc/machine-id
