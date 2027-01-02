@@ -11,5 +11,5 @@ services:
       - /dev:/dev
       - ./:/work/
       - ./../../../../kiwi-ng-cache/debian13:/var/cache/kiwi
-      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-an-pack.sh
-    entrypoint: /kiwi-ng-build-an-pack.sh
+      - ./../../../../kiwi-ng-build-and-pack.sh:/kiwi-ng-build-and-pack.sh
+    entrypoint: /kiwi-ng-build-and-pack.sh

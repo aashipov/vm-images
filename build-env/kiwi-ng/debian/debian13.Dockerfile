@@ -32,6 +32,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zip \
     7zip \
     jing \
+    qemu-utils \
+    qemu-system-x86 \
+    ovmf \
     && python3 -m venv /opt/kiwi \
     && /opt/kiwi/bin/pip install --no-cache-dir 'kiwi==11.1.31' \
     && ln -s /opt/kiwi/bin/kiwi-ng /usr/local/bin/kiwi-ng \
