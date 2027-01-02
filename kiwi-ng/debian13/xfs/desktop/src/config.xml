@@ -203,6 +203,9 @@
         <package name="waypipe" />
         <package name="mesa-vulkan-drivers" />
         <package name="wayvnc" />
+        <package name="tigervnc-standalone-server" />
+        <package name="tigervnc-tools" />
+        <package name="dbus-x11" />
     </packages>
 
     <!-- ============================================================ -->

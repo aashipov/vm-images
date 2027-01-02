@@ -39,7 +39,11 @@ Log-in as `admin/admin`, launch `startx` (no vital need for Display Manager)
 
 ### xrdp + xorgxrdp
 
-`xrdp` + `openbox` by default on 3389
+`xrdp` + `openbox`, 3389 port, `admin/admin`
+
+### TigerVNC
+
+5901 port, password is `admin`
 
 ## wayvnc
 

@@ -27,6 +27,8 @@ systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.serv
 systemctl disable dnsmasq
 # Enable first boot service
 systemctl enable first-boot.service
+# TigerVNC
+systemctl enable tigervncserver@:1.service
 
 # Clean instance-specific state so everything initializes fresh on first boot
 truncate -s 0 /etc/machine-id
@@ -40,3 +42,6 @@ rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/*
 
 # fix admin user
 chown -R 10001:10001 /home/admin/
+# TigerVNC
+chmod 700 /home/admin/.config/tigervnc
+chmod 600 /home/admin/.config/tigervnc/passwd
